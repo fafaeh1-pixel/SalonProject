@@ -4,8 +4,11 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-salon-booking-secret-key-change-in-production-2024'
 DEBUG = False
-ALLOWED_HOSTS = ['viraasoft.ir', 'www.viraasoft.ir', '185.164.72.185']
-
+AALLOWED_HOSTS = [
+    "salonproject-bu15.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
