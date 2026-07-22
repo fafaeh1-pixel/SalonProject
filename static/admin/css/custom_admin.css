@@ -1,0 +1,427 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary:        #1a6b72;
+    --primary-dark:   #0f4a50;
+    --primary-light:  #e8f4f5;
+    --accent:         #e8a838;
+    --accent-dark:    #c98a20;
+    --bg:             #f0f4f5;
+    --surface:        #ffffff;
+    --surface-2:      #f7fafa;
+    --border:         #d0dfe0;
+    --text:           #1a2a2b;
+    --text-muted:     #5a7a7d;
+    --text-faint:     #9ab5b7;
+    --success:        #2e7d52;
+    --danger:         #c0392b;
+    --shadow-sm:      0 1px 3px rgba(26,107,114,0.08);
+    --shadow-md:      0 4px 16px rgba(26,107,114,0.10);
+    --shadow-lg:      0 8px 32px rgba(26,107,114,0.13);
+    --radius:         10px;
+    --radius-sm:      6px;
+    --radius-lg:      16px;
+}
+
+/* ─── فونت پایه ─────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+body, html,
+h1, h2, h3, h4, h5, h6,
+p, a, td, th, label, input, select, textarea, button,
+.breadcrumbs, .module, .form-row {
+    font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+    direction: rtl;
+}
+
+body {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ─── هدر بالا ──────────────────────────────────────────────── */
+#header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%) !important;
+    padding: 0 32px !important;
+    height: 60px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-shadow: var(--shadow-md) !important;
+    border-bottom: none !important;
+}
+
+#header #branding h1 {
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    letter-spacing: -0.3px;
+}
+
+#header #branding h1 a {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+#header #user-tools {
+    font-size: 13px !important;
+    color: rgba(255,255,255,0.85) !important;
+    font-weight: 500 !important;
+    direction: rtl;
+}
+
+#header #user-tools a {
+    color: var(--accent) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: color 0.2s;
+}
+
+#header #user-tools a:hover { color: #ffd07a !important; }
+
+/* ─── برِدکرامب ──────────────────────────────────────────────── */
+div.breadcrumbs {
+    background: var(--surface) !important;
+    padding: 10px 32px !important;
+    border-bottom: 1px solid var(--border) !important;
+    font-size: 13px !important;
+    color: var(--text-muted) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+div.breadcrumbs a { color: var(--primary) !important; font-weight: 600; }
+
+/* ─── محتوای اصلی ───────────────────────────────────────────── */
+#content-main, #content {
+    padding: 28px 32px !important;
+}
+
+#content h1 {
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    color: var(--text) !important;
+    margin-bottom: 24px !important;
+    padding-bottom: 12px !important;
+    border-bottom: 2px solid var(--primary-light) !important;
+}
+
+/* ─── ماژول‌های اپ‌ها ───────────────────────────────────────── */
+.app-accounts .module caption,
+.app-appointments .module caption,
+.app-loyalty .module caption,
+.app-services .module caption,
+.app-stylists .module caption,
+.app-inventory .module caption,
+.module > table > caption,
+.module caption {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+    padding: 10px 18px !important;
+    border-radius: var(--radius) var(--radius) 0 0 !important;
+}
+
+.module {
+    background: var(--surface) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-sm) !important;
+    border: 1px solid var(--border) !important;
+    margin-bottom: 20px !important;
+    overflow: hidden !important;
+}
+
+.module table { width: 100% !important; }
+
+.module table tr th,
+.module table tr td {
+    padding: 10px 18px !important;
+    font-size: 14px !important;
+    color: var(--text) !important;
+    border-bottom: 1px solid var(--border) !important;
+    text-align: right !important;
+}
+
+.module table tr:last-child td { border-bottom: none !important; }
+
+.module table tr:hover td {
+    background: var(--primary-light) !important;
+}
+
+/* ─── لینک‌های اضافه/تغییر ──────────────────────────────────── */
+.addlink, td.addlink a {
+    color: var(--success) !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    text-decoration: none !important;
+}
+
+.changelink, td.changelink a {
+    color: var(--primary) !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    text-decoration: none !important;
+}
+
+.addlink:hover { color: #1d6b3e !important; }
+.changelink:hover { color: var(--primary-dark) !important; }
+
+/* ─── دکمه‌ها ───────────────────────────────────────────────── */
+.button, input[type=submit], input[type=button],
+.submit-row input, a.button, input.default {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 9px 22px !important;
+    font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    box-shadow: var(--shadow-sm) !important;
+    transition: all 0.2s !important;
+}
+
+.button:hover, input[type=submit]:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #082e32 100%) !important;
+    box-shadow: var(--shadow-md) !important;
+    transform: translateY(-1px) !important;
+}
+
+.button.default, input.default {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%) !important;
+}
+
+/* ─── لیست آبجکت‌ها ──────────────────────────────────────────── */
+#changelist {
+    background: var(--surface) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-md) !important;
+    border: 1px solid var(--border) !important;
+    overflow: hidden !important;
+}
+
+#changelist table thead th {
+    background: var(--surface-2) !important;
+    color: var(--text) !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    padding: 12px 16px !important;
+    border-bottom: 2px solid var(--border) !important;
+    text-align: right !important;
+}
+
+#changelist table thead th a {
+    color: var(--primary) !important;
+    font-weight: 700 !important;
+}
+
+#changelist table tbody tr {
+    border-bottom: 1px solid var(--border) !important;
+    transition: background 0.15s !important;
+}
+
+#changelist table tbody tr:hover {
+    background: var(--primary-light) !important;
+}
+
+#changelist table tbody tr td {
+    padding: 11px 16px !important;
+    font-size: 14px !important;
+    color: var(--text) !important;
+    text-align: right !important;
+}
+
+#changelist table tbody tr td a {
+    color: var(--primary) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+/* ─── فرم‌ها ────────────────────────────────────────────────── */
+.form-row {
+    padding: 12px 18px !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.form-row label {
+    font-weight: 700 !important;
+    color: var(--text) !important;
+    font-size: 13px !important;
+    margin-bottom: 4px !important;
+    display: block !important;
+}
+
+.form-row input[type=text],
+.form-row input[type=email],
+.form-row input[type=password],
+.form-row input[type=number],
+.form-row select,
+.form-row textarea {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 8px 12px !important;
+    font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+    font-size: 14px !important;
+    color: var(--text) !important;
+    background: var(--surface) !important;
+    transition: border-color 0.2s, box-shadow 0.2s !important;
+    width: 100% !important;
+    max-width: 600px !important;
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(26,107,114,0.12) !important;
+    outline: none !important;
+}
+
+/* ─── پیام‌ها ───────────────────────────────────────────────── */
+.messagelist li {
+    border-radius: var(--radius-sm) !important;
+    padding: 12px 18px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    margin-bottom: 8px !important;
+    border: none !important;
+}
+
+.messagelist li.success {
+    background: #e8f5ee !important;
+    color: var(--success) !important;
+    border-right: 4px solid var(--success) !important;
+}
+
+.messagelist li.error {
+    background: #fdecea !important;
+    color: var(--danger) !important;
+    border-right: 4px solid var(--danger) !important;
+}
+
+.messagelist li.warning {
+    background: #fef9e7 !important;
+    color: var(--accent-dark) !important;
+    border-right: 4px solid var(--accent) !important;
+}
+
+/* ─── صفحه‌بندی ──────────────────────────────────────────────── */
+.paginator {
+    background: var(--surface-2) !important;
+    border-top: 1px solid var(--border) !important;
+    padding: 12px 18px !important;
+    font-size: 13px !important;
+    color: var(--text-muted) !important;
+}
+
+.paginator a {
+    color: var(--primary) !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+}
+
+/* ─── فیلتر کناری ───────────────────────────────────────────── */
+#changelist-filter {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-sm) !important;
+    overflow: hidden !important;
+}
+
+#changelist-filter h2 {
+    background: var(--surface-2) !important;
+    color: var(--text) !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    padding: 10px 16px !important;
+    border-bottom: 1px solid var(--border) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+#changelist-filter h3 {
+    color: var(--text-muted) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 8px 16px 4px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.4px !important;
+}
+
+#changelist-filter li a {
+    color: var(--text) !important;
+    font-size: 13px !important;
+    padding: 4px 16px !important;
+    display: block !important;
+    text-decoration: none !important;
+    transition: background 0.15s !important;
+}
+
+#changelist-filter li a:hover,
+#changelist-filter li.selected a {
+    background: var(--primary-light) !important;
+    color: var(--primary) !important;
+    font-weight: 700 !important;
+}
+
+/* ─── جستجو ─────────────────────────────────────────────────── */
+#toolbar form#changelist-search input[type=text] {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm) !important;
+    padding: 8px 14px !important;
+    font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+    font-size: 14px !important;
+    color: var(--text) !important;
+}
+
+#toolbar form#changelist-search input[type=submit] {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important;
+}
+
+/* ─── اکشن‌ها ───────────────────────────────────────────────── */
+#changelist-form .actions {
+    background: var(--surface-2) !important;
+    padding: 10px 16px !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+#changelist-form .actions select {
+    border-radius: var(--radius-sm) !important;
+    border: 1px solid var(--border) !important;
+    padding: 6px 10px !important;
+    font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+    font-size: 13px !important;
+}
+
+/* ─── ساب‌میت رو ────────────────────────────────────────────── */
+.submit-row {
+    background: var(--surface-2) !important;
+    border-top: 1px solid var(--border) !important;
+    border-radius: 0 0 var(--radius) var(--radius) !important;
+    padding: 14px 20px !important;
+    display: flex !important;
+    gap: 10px !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+}
+
+/* ─── اسکرول‌بار ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+    background: var(--primary-light);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* ─── انتخاب متن ────────────────────────────────────────────── */
+::selection {
+    background: rgba(26,107,114,0.18);
+    color: var(--text);
+}

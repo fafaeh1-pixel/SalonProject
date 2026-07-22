@@ -1,0 +1,1067 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap');
+
+/* =========================================================
+   SALON ADMIN PANEL - Professional CSS
+   Design System: RTL, Persian/English Typography, Teal Palette
+   ========================================================= */
+
+:root {
+    /* Brand Colors */
+    --primary:          #1a6b72;
+    --primary-dark:     #0f4a50;
+    --primary-light:    #e8f4f5;
+    --primary-mid:      #2a8a92;
+    --accent:           #e8a838;
+    --accent-dark:      #c98a20;
+    --accent-light:     #fef3dc;
+
+    /* Semantic Colors */
+    --success:          #2e7d52;
+    --success-bg:       #e8f5ee;
+    --error:            #c0392b;
+    --error-bg:         #fdecea;
+    --warning:          #c98a20;
+    --warning-bg:       #fef9e7;
+
+    /* Neutral Surfaces */
+    --bg:               #eef2f3;
+    --surface:          #ffffff;
+    --surface-2:        #f7fafa;
+    --surface-3:        #f0f5f5;
+    --border:           #d0dfe0;
+    --border-light:     #e4eeef;
+
+    /* Text */
+    --text:             #1a2a2b;
+    --text-muted:       #5a7a7d;
+    --text-faint:       #9ab5b8;
+
+    /* Spacing */
+    --gap:              16px;
+    --gap-sm:           8px;
+    --gap-lg:           24px;
+
+    /* Shape */
+    --radius:           12px;
+    --radius-sm:        6px;
+    --radius-lg:        18px;
+    --radius-full:      9999px;
+
+    /* Shadow */
+    --shadow-sm:        0 1px 4px rgba(26,107,114,0.07);
+    --shadow-md:        0 4px 16px rgba(26,107,114,0.10);
+    --shadow-lg:        0 8px 32px rgba(26,107,114,0.14);
+    --shadow-inset:     inset 0 1px 3px rgba(0,0,0,0.06);
+
+    /* Transition */
+    --transition:       all 0.22s cubic-bezier(0.16,1,0.3,1);
+
+    /* Typography */
+    --font-fa:          'BNazanin', 'B Nazanin', 'Vazirmatn', Tahoma, serif;
+    --font-en:          'Times New Roman', Georgia, serif;
+    --size-fa:          14px;
+    --size-en:          12px;
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+}
+
+body, html {
+    font-family: var(--font-fa) !important;
+    font-size: var(--size-fa) !important;
+    direction: rtl !important;
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    line-height: 1.8 !important;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { transition: var(--transition); }
+
+::selection {
+    background: rgba(26,107,114,0.18);
+    color: var(--text);
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+#header {
+    background: linear-gradient(135deg, #082e32 0%, #0f4a50 40%, #1a6b72 100%) !important;
+    padding: 0 28px !important;
+    height: 58px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2) !important;
+    border: none !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+}
+
+#header #branding h1 {
+    font-family: var(--font-fa) !important;
+    font-size: 17px !important;
+    font-weight: 900 !important;
+    color: #fff !important;
+    letter-spacing: 0.3px !important;
+}
+
+#header #branding h1 a {
+    color: #fff !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+#header #branding h1 a::before {
+    content: '' !important;
+    display: inline-block !important;
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+    background: var(--accent) !important;
+    box-shadow: 0 0 8px var(--accent) !important;
+}
+
+#header #user-tools {
+    font-family: var(--font-fa) !important;
+    font-size: 12px !important;
+    color: rgba(255,255,255,0.85) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+#header #user-tools a {
+    color: var(--accent) !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    padding: 4px 10px !important;
+    border-radius: var(--radius-full) !important;
+    background: rgba(232,168,56,0.12) !important;
+    transition: var(--transition) !important;
+}
+
+#header #user-tools a:hover {
+    background: rgba(232,168,56,0.25) !important;
+    color: #ffd07a !important;
+}
+
+/* =========================================================
+   BREADCRUMBS
+   ========================================================= */
+
+div.breadcrumbs {
+    background: var(--surface) !important;
+    padding: 9px 28px !important;
+    border-bottom: 1px solid var(--border) !important;
+    font-family: var(--font-fa) !important;
+    font-size: 12px !important;
+    color: var(--text-muted) !important;
+    direction: rtl !important;
+    text-align: right !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+div.breadcrumbs a {
+    color: var(--primary) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+div.breadcrumbs a:hover {
+    color: var(--primary-dark) !important;
+    text-decoration: underline !important;
+}
+
+/* =========================================================
+   MAIN CONTENT AREA
+   ========================================================= */
+
+#content-main, #content {
+    padding: 22px 28px !important;
+    direction: rtl !important;
+    max-width: 1400px !important;
+}
+
+#content h1 {
+    font-family: var(--font-fa) !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    color: var(--text) !important;
+    text-align: right !important;
+    margin-bottom: 22px !important;
+    padding-bottom: 12px !important;
+    border-bottom: 2px solid var(--primary-light) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+#content h1::before {
+    content: '' !important;
+    display: inline-block !important;
+    width: 4px !important;
+    height: 22px !important;
+    background: linear-gradient(180deg, var(--primary), var(--accent)) !important;
+    border-radius: var(--radius-full) !important;
+    flex-shrink: 0 !important;
+}
+
+/* =========================================================
+   APP GRID - INDEX PAGE
+   ========================================================= */
+
+#content-main {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: var(--gap) !important;
+    align-items: flex-start !important;
+}
+
+#content-main > div[class^="app-"],
+#content-main > .module {
+    flex: 0 0 calc(25% - 12px) !important;
+    min-width: 220px !important;
+    margin: 0 !important;
+}
+
+/* =========================================================
+   MODULE / CARD
+   ========================================================= */
+
+.module {
+    background: var(--surface) !important;
+    border-radius: var(--radius) !important;
+    border: 1px solid var(--border-light) !important;
+    box-shadow: var(--shadow-sm) !important;
+    overflow: hidden !important;
+    transition: var(--transition) !important;
+}
+
+.module:hover {
+    box-shadow: var(--shadow-md) !important;
+    transform: translateY(-3px) !important;
+    border-color: var(--primary-light) !important;
+}
+
+/* Card Header / Caption */
+.module caption,
+.module > table > caption {
+    background: linear-gradient(120deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+    color: #fff !important;
+    font-family: var(--font-en) !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    padding: 13px 18px !important;
+    display: block !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    position: relative !important;
+    transition: var(--transition) !important;
+}
+
+.module caption:hover,
+.module > table > caption:hover {
+    background: linear-gradient(120deg, var(--primary-mid) 0%, var(--primary) 100%) !important;
+}
+
+.module caption::before {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    height: 2px !important;
+    background: var(--accent) !important;
+    opacity: 0.6 !important;
+}
+
+.module caption::after {
+    content: ' v' !important;
+    font-size: 9px !important;
+    opacity: 0.75 !important;
+    margin-right: 4px !important;
+    transition: var(--transition) !important;
+    display: inline-block !important;
+}
+
+.module caption.collapsed::after {
+    transform: rotate(-90deg) !important;
+}
+
+/* Card Table */
+.module table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+}
+
+.module table tr td {
+    padding: 10px 16px !important;
+    font-family: var(--font-fa) !important;
+    font-size: 13px !important;
+    color: var(--text) !important;
+    border-bottom: 1px solid var(--border-light) !important;
+    text-align: center !important;
+    direction: rtl !important;
+    transition: background 0.15s !important;
+}
+
+.module table tr:last-child td {
+    border-bottom: none !important;
+}
+
+.module table tr:hover td {
+    background: var(--primary-light) !important;
+}
+
+/* =========================================================
+   ADD / CHANGE LINKS
+   ========================================================= */
+
+.addlink, td.addlink a {
+    color: var(--success) !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    text-decoration: none !important;
+    background: var(--success-bg) !important;
+    padding: 4px 12px !important;
+    border-radius: var(--radius-full) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    margin: 2px 3px !important;
+    transition: var(--transition) !important;
+    border: 1px solid rgba(46,125,82,0.15) !important;
+}
+
+.addlink:hover, td.addlink a:hover {
+    background: #c8eedd !important;
+    transform: translateY(-1px) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.changelink, td.changelink a {
+    color: var(--primary) !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    text-decoration: none !important;
+    background: var(--primary-light) !important;
+    padding: 4px 12px !important;
+    border-radius: var(--radius-full) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    margin: 2px 3px !important;
+    transition: var(--transition) !important;
+    border: 1px solid rgba(26,107,114,0.15) !important;
+}
+
+.changelink:hover, td.changelink a:hover {
+    background: #cce8eb !important;
+    transform: translateY(-1px) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.button, input[type=submit], input[type=button],
+.submit-row input, a.button {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 9px 22px !important;
+    font-family: var(--font-fa) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    transition: var(--transition) !important;
+    box-shadow: var(--shadow-sm) !important;
+    letter-spacing: 0.2px !important;
+}
+
+.button:hover, input[type=submit]:hover, input[type=button]:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #082e32 100%) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+.button:active, input[type=submit]:active {
+    transform: translateY(0) !important;
+    box-shadow: var(--shadow-inset) !important;
+}
+
+.button.default, input.default {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%) !important;
+}
+
+/* =========================================================
+   CHANGE LIST TABLE
+   ========================================================= */
+
+#changelist {
+    background: var(--surface) !important;
+    border-radius: var(--radius) !important;
+    border: 1px solid var(--border) !important;
+    overflow: hidden !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+#changelist-search {
+    padding: 14px 18px !important;
+    background: var(--surface-2) !important;
+    border-bottom: 1px solid var(--border) !important;
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+    direction: rtl !important;
+}
+
+#changelist-search input[type=text] {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 8px 14px !important;
+    font-family: var(--font-fa) !important;
+    font-size: 13px !important;
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    direction: rtl !important;
+    min-width: 240px !important;
+    transition: var(--transition) !important;
+}
+
+#changelist-search input[type=text]:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(26,107,114,0.12) !important;
+    outline: none !important;
+}
+
+#changelist table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    direction: rtl !important;
+}
+
+#changelist table thead th {
+    background: var(--surface-3) !important;
+    color: var(--text-muted) !important;
+    font-family: var(--font-en) !important;
+    font-weight: 700 !important;
+    font-size: 10px !important;
+    padding: 12px 16px !important;
+    border-bottom: 2px solid var(--border) !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    white-space: nowrap !important;
+}
+
+#changelist table thead th a {
+    color: var(--primary) !important;
+    text-decoration: none !important;
+    font-weight: 700 !important;
+}
+
+#changelist table thead th a:hover {
+    color: var(--primary-dark) !important;
+}
+
+#changelist table tbody tr {
+    border-bottom: 1px solid var(--border-light) !important;
+    transition: background 0.15s !important;
+}
+
+#changelist table tbody tr:hover {
+    background: var(--primary-light) !important;
+}
+
+#changelist table tbody tr td {
+    padding: 11px 16px !important;
+    font-family: var(--font-fa) !important;
+    font-size: 13px !important;
+    color: var(--text) !important;
+    text-align: center !important;
+    direction: rtl !important;
+}
+
+#changelist table tbody tr td a {
+    color: var(--primary) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: var(--transition) !important;
+}
+
+#changelist table tbody tr td a:hover {
+    color: var(--primary-dark) !important;
+    text-decoration: underline !important;
+}
+
+/* Striped rows */
+#changelist table tbody tr:nth-child(even) {
+    background: rgba(240,245,245,0.5) !important;
+}
+
+#changelist table tbody tr:nth-child(even):hover {
+    background: var(--primary-light) !important;
+}
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
+fieldset {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    padding: 20px !important;
+    margin-bottom: 18px !important;
+    background: var(--surface) !important;
+    box-shadow: var(--shadow-sm) !important;
+    transition: var(--transition) !important;
+}
+
+fieldset:focus-within {
+    border-color: var(--primary-light) !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+fieldset h2 {
+    color: var(--primary) !important;
+    font-family: var(--font-fa) !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    text-align: right !important;
+    margin-bottom: 14px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 2px solid var(--primary-light) !important;
+}
+
+.form-row {
+    padding: 11px 0 !important;
+    border-bottom: 1px solid var(--border-light) !important;
+    direction: rtl !important;
+}
+
+.form-row:last-child {
+    border-bottom: none !important;
+}
+
+.form-row label {
+    font-family: var(--font-fa) !important;
+    font-weight: 700 !important;
+    color: var(--text) !important;
+    font-size: 13px !important;
+    display: block !important;
+    text-align: right !important;
+    margin-bottom: 5px !important;
+}
+
+.form-row .help {
+    font-size: 11px !important;
+    color: var(--text-muted) !important;
+    margin-top: 4px !important;
+    display: block !important;
+    text-align: right !important;
+}
+
+.form-row input[type=text],
+.form-row input[type=email],
+.form-row input[type=password],
+.form-row input[type=number],
+.form-row input[type=url],
+.form-row input[type=tel],
+.form-row select,
+.form-row textarea {
+    border: 1.5px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 9px 13px !important;
+    font-family: var(--font-fa) !important;
+    font-size: 13px !important;
+    color: var(--text) !important;
+    background: var(--surface) !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    direction: rtl !important;
+    text-align: right !important;
+    transition: var(--transition) !important;
+    box-shadow: var(--shadow-inset) !important;
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(26,107,114,0.12) !important;
+    outline: none !important;
+    background: #fafdfd !important;
+}
+
+.form-row input::placeholder,
+.form-row textarea::placeholder {
+    color: var(--text-faint) !important;
+}
+
+select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a7a7d' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: left 12px center !important;
+    padding-left: 32px !important;
+}
+
+/* =========================================================
+   MESSAGES / ALERTS
+   ========================================================= */
+
+.messagelist {
+    padding: 0 28px 12px !important;
+    list-style: none !important;
+}
+
+.messagelist li {
+    border-radius: var(--radius-sm) !important;
+    padding: 11px 18px !important;
+    font-family: var(--font-fa) !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    margin-bottom: 8px !important;
+    border: none !important;
+    text-align: right !important;
+    direction: rtl !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.messagelist li.success {
+    background: var(--success-bg) !important;
+    color: var(--success) !important;
+    border-right: 4px solid var(--success) !important;
+}
+
+.messagelist li.error {
+    background: var(--error-bg) !important;
+    color: var(--error) !important;
+    border-right: 4px solid var(--error) !important;
+}
+
+.messagelist li.warning {
+    background: var(--warning-bg) !important;
+    color: var(--warning) !important;
+    border-right: 4px solid var(--accent) !important;
+}
+
+/* =========================================================
+   PAGINATOR
+   ========================================================= */
+
+.paginator {
+    background: var(--surface-2) !important;
+    border-top: 1px solid var(--border) !important;
+    padding: 12px 18px !important;
+    font-family: var(--font-fa) !important;
+    font-size: 12px !important;
+    color: var(--text-muted) !important;
+    text-align: center !important;
+    direction: rtl !important;
+}
+
+.paginator a {
+    color: var(--primary) !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    padding: 4px 10px !important;
+    border-radius: var(--radius-sm) !important;
+    transition: var(--transition) !important;
+}
+
+.paginator a:hover {
+    background: var(--primary-light) !important;
+}
+
+.paginator .this-page {
+    font-weight: 900 !important;
+    color: var(--primary-dark) !important;
+    background: var(--primary-light) !important;
+    padding: 4px 10px !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+/* =========================================================
+   FILTER SIDEBAR
+   ========================================================= */
+
+#changelist-filter {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    overflow: hidden !important;
+    direction: rtl !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+#changelist-filter h2 {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+    color: #fff !important;
+    font-family: var(--font-fa) !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    padding: 11px 16px !important;
+    text-align: center !important;
+    letter-spacing: 0.5px !important;
+}
+
+#changelist-filter h3 {
+    font-family: var(--font-fa) !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    color: var(--text-muted) !important;
+    padding: 10px 16px 4px !important;
+    text-align: right !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    border-top: 1px solid var(--border-light) !important;
+}
+
+#changelist-filter li a {
+    color: var(--text) !important;
+    font-family: var(--font-fa) !important;
+    font-size: 12px !important;
+    padding: 6px 16px !important;
+    display: block !important;
+    text-decoration: none !important;
+    text-align: right !important;
+    direction: rtl !important;
+    transition: background 0.15s !important;
+}
+
+#changelist-filter li a:hover {
+    background: var(--primary-light) !important;
+    color: var(--primary) !important;
+}
+
+#changelist-filter li.selected a {
+    background: var(--primary-light) !important;
+    color: var(--primary) !important;
+    font-weight: 800 !important;
+    border-right: 3px solid var(--primary) !important;
+}
+
+/* =========================================================
+   ACTIONS BAR
+   ========================================================= */
+
+#changelist-form .actions {
+    background: var(--surface-2) !important;
+    padding: 10px 18px !important;
+    border-bottom: 1px solid var(--border) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    direction: rtl !important;
+}
+
+#changelist-form .actions label {
+    font-family: var(--font-fa) !important;
+    font-size: 12px !important;
+    color: var(--text-muted) !important;
+    font-weight: 600 !important;
+}
+
+#changelist-form .actions select {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 6px 12px !important;
+    font-family: var(--font-fa) !important;
+    font-size: 12px !important;
+    background: var(--surface) !important;
+    color: var(--text) !important;
+}
+
+/* =========================================================
+   SUBMIT ROW
+   ========================================================= */
+
+.submit-row {
+    background: var(--surface-2) !important;
+    border-top: 1px solid var(--border) !important;
+    padding: 14px 20px !important;
+    display: flex !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    direction: rtl !important;
+    border-radius: 0 0 var(--radius) var(--radius) !important;
+}
+
+/* =========================================================
+   RELATED SIDEBAR
+   ========================================================= */
+
+#content-related {
+    direction: rtl !important;
+}
+
+#content-related h2 {
+    background: var(--surface-3) !important;
+    color: var(--text) !important;
+    font-family: var(--font-fa) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    padding: 10px 14px !important;
+    border-bottom: 1px solid var(--border) !important;
+    text-align: right !important;
+}
+
+#content-related ul {
+    padding: 8px 0 !important;
+    list-style: none !important;
+}
+
+#content-related ul li a {
+    color: var(--primary) !important;
+    font-family: var(--font-fa) !important;
+    font-size: 12px !important;
+    padding: 5px 14px !important;
+    display: block !important;
+    text-decoration: none !important;
+    text-align: right !important;
+    transition: background 0.15s !important;
+}
+
+#content-related ul li a:hover {
+    background: var(--primary-light) !important;
+}
+
+/* =========================================================
+   INLINE FORMS (Tabular & Stacked)
+   ========================================================= */
+
+.inline-group {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    overflow: hidden !important;
+    margin-bottom: 18px !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.inline-group h2 {
+    background: linear-gradient(90deg, var(--primary-light), var(--surface-2)) !important;
+    color: var(--primary-dark) !important;
+    font-family: var(--font-fa) !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    padding: 11px 16px !important;
+    border-bottom: 1px solid var(--border) !important;
+    text-align: right !important;
+}
+
+.tabular td, .tabular th {
+    font-family: var(--font-fa) !important;
+    font-size: 12px !important;
+    padding: 9px 12px !important;
+    text-align: center !important;
+    direction: rtl !important;
+    border-bottom: 1px solid var(--border-light) !important;
+}
+
+.tabular thead th {
+    background: var(--surface-3) !important;
+    color: var(--text-muted) !important;
+    font-weight: 700 !important;
+    font-size: 10px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+.add-row a {
+    color: var(--success) !important;
+    font-family: var(--font-fa) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 8px 16px !important;
+    display: block !important;
+    text-align: right !important;
+    background: var(--success-bg) !important;
+    text-decoration: none !important;
+    transition: var(--transition) !important;
+}
+
+.add-row a:hover {
+    background: #c8eedd !important;
+}
+
+/* =========================================================
+   CALENDAR & TIME WIDGETS
+   ========================================================= */
+
+.calendarbox, .clockbox {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-lg) !important;
+    overflow: hidden !important;
+}
+
+.calendar caption {
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark)) !important;
+    color: #fff !important;
+    font-family: var(--font-fa) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 10px !important;
+}
+
+.calendar td a, .calendar td {
+    font-family: var(--font-en) !important;
+    font-size: 11px !important;
+    text-align: center !important;
+}
+
+.calendar td a:hover {
+    background: var(--primary-light) !important;
+    color: var(--primary) !important;
+}
+
+.calendar td.selected a {
+    background: var(--primary) !important;
+    color: #fff !important;
+    border-radius: 50% !important;
+}
+
+/* =========================================================
+   DELETE CONFIRMATION
+   ========================================================= */
+
+.delete-confirmation {
+    background: var(--error-bg) !important;
+    border: 1px solid rgba(192,57,43,0.2) !important;
+    border-radius: var(--radius) !important;
+    padding: 20px !important;
+    margin: 16px 0 !important;
+}
+
+.delete-confirmation h2 {
+    color: var(--error) !important;
+    font-family: var(--font-fa) !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    margin-bottom: 10px !important;
+}
+
+/* =========================================================
+   OBJECT HISTORY TABLE
+   ========================================================= */
+
+table#change-history {
+    border-radius: var(--radius) !important;
+    overflow: hidden !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+table#change-history thead th {
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark)) !important;
+    color: #fff !important;
+    font-family: var(--font-en) !important;
+    font-size: 10px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    padding: 12px 16px !important;
+    text-align: center !important;
+}
+
+table#change-history tbody td {
+    font-family: var(--font-fa) !important;
+    font-size: 13px !important;
+    padding: 10px 16px !important;
+    text-align: center !important;
+    border-bottom: 1px solid var(--border-light) !important;
+    direction: rtl !important;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    #content-main > div[class^="app-"],
+    #content-main > .module {
+        flex: 0 0 calc(33.33% - 11px) !important;
+    }
+}
+
+@media (max-width: 780px) {
+    #content-main > div[class^="app-"],
+    #content-main > .module {
+        flex: 0 0 calc(50% - 8px) !important;
+    }
+
+    #header {
+        padding: 0 14px !important;
+        height: 52px !important;
+    }
+
+    #content-main, #content {
+        padding: 14px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #content-main > div[class^="app-"],
+    #content-main > .module {
+        flex: 0 0 100% !important;
+    }
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #b0d0d3; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* =========================================================
+   FOCUS VISIBLE (Accessibility)
+   ========================================================= */
+
+:focus-visible {
+    outline: 2px solid var(--primary) !important;
+    outline-offset: 2px !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+
+@media print {
+    #header, div.breadcrumbs, .submit-row, #changelist-filter { display: none !important; }
+    body { background: white !important; font-size: 12pt !important; }
+    .module { box-shadow: none !important; border: 1px solid #ccc !important; }
+}

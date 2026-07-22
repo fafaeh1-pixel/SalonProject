@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}نوبت‌های من{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold"><i class="fas fa-list me-2" style="color:var(--primary);"></i>نوبت‌های من</h2>
+        <a href="/appointments/book/" class="btn btn-primary"><i class="fas fa-plus me-2"></i>رزرو جدید</a>
+    </div>
+
+    {% if appointments %}
+    <div class="row g-3">
+        {% for apt in appointments %}
+        <div class="col-md-6">
+            <div class="card p-3">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h6 class="fw-bold mb-1">{{ apt.service.name }}</h6>
+                        <p class="text-muted small mb-1">
+                            <i class="fas fa-user-tie me-1"></i>{{ apt.stylist.user.get_full_name }}
+                        </p>
+                        <p class="text-muted small mb-1">
+                            <i class="fas fa-calendar me-1"></i>{{ apt.date }} — {{ apt.start_time|time:"H:i" }} تا {{ apt.end_time|time:"H:i" }}
+                        </p>
+                        <p class="fw-medium mb-0" style="color:var(--primary);">
+                            {{ apt.final_price|floatformat:0 }} تومان
+                        </p>
+                    </div>
+                    <div class="text-end">
+                        <span class="badge badge-status-{{ apt.status }} rounded-pill">{{ apt.get_status_display }}</span>
+                        <div class="mt-2">
+                            {% if apt.status == 'completed' and not apt.review %}
+                            <a href="/reviews/add/{{ apt.id }}/" class="btn btn-sm btn-outline-warning">
+                                <i class="fas fa-star me-1"></i>نظر
+                            </a>
+                            {% endif %}
+                            {% if apt.status in 'pending,confirmed' %}
+                            <a href="/appointments/cancel/{{ apt.id }}/" class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('آیا مطمئن هستید؟')">
+                                <i class="fas fa-times me-1"></i>لغو
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% if apt.notes %}
+                <div class="mt-2 p-2 bg-light rounded small text-muted">
+                    <i class="fas fa-sticky-note me-1"></i>{{ apt.notes }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-calendar-times fa-4x text-muted mb-3"></i>
+        <h5 class="text-muted">هنوز نوبتی رزرو نکرده‌اید</h5>
+        <a href="/appointments/book/" class="btn btn-primary mt-3"><i class="fas fa-plus me-2"></i>اولین نوبت را رزرو کنید</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

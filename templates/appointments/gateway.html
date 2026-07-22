@@ -1,0 +1,395 @@
+{% extends 'base.html' %}
+{% block title %}درگاه پرداخت امن{% endblock %}
+
+{% block extra_css %}
+<style>
+.gateway-wrapper {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f9d5e5 0%, #fdf6f9 100%);
+}
+.gateway-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 40px rgba(194,123,160,.15);
+    width: 100%;
+    max-width: 460px;
+    overflow: hidden;
+}
+.gateway-header {
+    background: linear-gradient(135deg, #a0537e, #c27ba0);
+    color: #fff;
+    padding: 1.5rem 2rem;
+    text-align: center;
+}
+.gateway-header .logo-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: .05em;
+}
+.gateway-header .secure-badge {
+    font-size: .78rem;
+    opacity: .85;
+    margin-top: 4px;
+}
+.gateway-header .secure-badge i { color: #a8e6b8; }
+.gateway-body { padding: 1.75rem 2rem; }
+
+/* خلاصه پرداخت */
+.pay-summary {
+    background: #fdf2f7;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 1.5rem;
+    font-size: .88rem;
+}
+.pay-summary .row-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    border-bottom: 1px dashed #e8c4d8;
+    color: #5a3048;
+}
+.pay-summary .row-item:last-child {
+    border-bottom: none;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #a0537e;
+    margin-top: 6px;
+}
+
+/* فرم کارت */
+.form-label-sm { font-size: .83rem; font-weight: 600; color: #5a3048; margin-bottom: 4px; }
+.card-input {
+    border: 1.5px solid #e8c4d8;
+    border-radius: 10px;
+    padding: .55rem .9rem;
+    font-size: .95rem;
+    width: 100%;
+    letter-spacing: .12em;
+    transition: border-color .2s;
+    font-family: 'Vazirmatn', monospace;
+}
+.card-input:focus {
+    outline: none;
+    border-color: #c27ba0;
+    box-shadow: 0 0 0 3px rgba(194,123,160,.15);
+}
+.card-input.error { border-color: #dc3545; }
+
+/* آیکون‌های کارت */
+.card-icons { display: flex; gap: 6px; margin-bottom: 12px; }
+.card-icons img { height: 26px; border-radius: 4px; border: 1px solid #eee; }
+
+.otp-section {
+    background: #f0f8ff;
+    border: 1px solid #bee5f5;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    display: none;
+}
+.otp-section.show { display: block; }
+.otp-section p { font-size: .82rem; color: #1a6b9a; margin-bottom: 8px; }
+
+.btn-pay {
+    background: linear-gradient(135deg, #a0537e, #c27ba0);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: .75rem;
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.btn-pay:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(160,83,126,.3); }
+.btn-pay:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+.btn-pay .spinner { display: none; }
+.btn-pay.loading .spinner { display: inline-block; }
+.btn-pay.loading .btn-text { display: none; }
+
+.gateway-footer {
+    background: #fdf6f9;
+    border-top: 1px solid #f0e0ea;
+    padding: .9rem 2rem;
+    text-align: center;
+    font-size: .75rem;
+    color: #9a7a8a;
+}
+.gateway-footer i { color: #4caf82; margin-left: 4px; }
+
+/* تایمر */
+.timer-badge {
+    background: #fff3f7;
+    border: 1px solid #f5c2d4;
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: .8rem;
+    color: #c27ba0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 1rem;
+}
+.timer-badge span { font-weight: 700; font-variant-numeric: tabular-nums; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="gateway-wrapper">
+  <div class="gateway-card">
+
+    <!-- هدر -->
+    <div class="gateway-header">
+      <div class="logo-text">
+        <i class="fas fa-lock me-2" style="font-size:1rem;"></i>درگاه پرداخت زرین‌پال
+      </div>
+      <div class="secure-badge">
+        <i class="fas fa-shield-alt"></i> پرداخت امن و رمزگذاری شده SSL
+      </div>
+    </div>
+
+    <div class="gateway-body">
+
+      <!-- تایمر -->
+      <div class="text-center">
+        <div class="timer-badge">
+          <i class="fas fa-clock"></i>
+          زمان باقیمانده: <span id="timerDisplay">۱۰:۰۰</span>
+        </div>
+      </div>
+
+      <!-- خلاصه پرداخت -->
+      <div class="pay-summary">
+        <div class="row-item">
+          <span>خدمت</span>
+          <span>{{ service.name }}</span>
+        </div>
+        <div class="row-item">
+          <span>تاریخ</span>
+          <span>{{ booking.date }}</span>
+        </div>
+        <div class="row-item">
+          <span>ساعت</span>
+          <span>{{ booking.start_time }}</span>
+        </div>
+        <div class="row-item">
+          <span>مبلغ قابل پرداخت</span>
+          <span>{{ final_price|floatformat:0 }} تومان</span>
+        </div>
+      </div>
+
+      <!-- آیکون‌های بانک -->
+      <div class="card-icons">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/200px-Mastercard-logo.svg.png" alt="mastercard">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Visa_2021.svg/200px-Visa_2021.svg.png" alt="visa">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Shetab_logo.svg/200px-Shetab_logo.svg.png" alt="shetab">
+      </div>
+
+      <!-- فرم پرداخت -->
+      <form id="paymentForm">
+
+        <!-- شماره کارت -->
+        <div class="mb-3">
+          <div class="form-label-sm">شماره کارت</div>
+          <input type="text" class="card-input" id="cardNumber"
+            placeholder="---- ---- ---- ----" maxlength="19" inputmode="numeric"
+            autocomplete="cc-number">
+          <div class="invalid-feedback d-block" id="cardErr" style="font-size:.78rem;color:#dc3545;display:none!important;"></div>
+        </div>
+
+        <!-- تاریخ انقضا و CVV2 -->
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <div class="form-label-sm">تاریخ انقضا</div>
+            <input type="text" class="card-input" id="expiry"
+              placeholder="MM/YY" maxlength="5" inputmode="numeric"
+              autocomplete="cc-exp">
+          </div>
+          <div class="col-6">
+            <div class="form-label-sm">CVV2</div>
+            <div style="position:relative;">
+              <input type="password" class="card-input" id="cvv2"
+                placeholder="●●●●" maxlength="4" inputmode="numeric"
+                autocomplete="cc-csc">
+              <i class="fas fa-eye" id="cvvToggle"
+                style="position:absolute;left:10px;top:50%;transform:translateY(-50%);cursor:pointer;color:#c27ba0;font-size:.85rem;"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- شماره موبایل -->
+        <div class="mb-2">
+          <div class="form-label-sm">شماره موبایل (برای ارسال رمز پویا)</div>
+          <input type="text" class="card-input" id="mobile"
+            placeholder="09xxxxxxxxx" maxlength="11" inputmode="numeric"
+            value="{{ request.user.phone_number|default:'' }}">
+        </div>
+
+        <!-- بخش رمز پویا -->
+        <div class="otp-section" id="otpSection">
+          <p><i class="fas fa-sms me-1"></i>رمز پویا به شماره <strong id="mobileDisplay"></strong> ارسال شد.</p>
+          <div class="form-label-sm">رمز یکبار مصرف</div>
+          <div class="d-flex gap-2 align-items-center">
+            <input type="text" class="card-input" id="otpInput"
+              placeholder="------" maxlength="6" inputmode="numeric"
+              style="letter-spacing:.3em;text-align:center;">
+            <button type="button" class="btn btn-sm"
+              style="white-space:nowrap;border:1.5px solid #c27ba0;color:#c27ba0;border-radius:8px;padding:6px 12px;font-size:.78rem;"
+              id="resendBtn" disabled>
+              ارسال مجدد (<span id="resendTimer">60</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- دکمه دریافت رمز / پرداخت -->
+        <button type="button" class="btn-pay" id="getOtpBtn">
+          <span class="btn-text"><i class="fas fa-mobile-alt"></i> دریافت رمز پویا</span>
+          <span class="spinner"><i class="fas fa-spinner fa-spin"></i></span>
+        </button>
+
+        <button type="submit" class="btn-pay d-none" id="payBtn"
+          style="background:linear-gradient(135deg,#2d7a50,#4caf82);">
+          <span class="btn-text"><i class="fas fa-lock"></i> پرداخت {{ final_price|floatformat:0 }} تومان</span>
+          <span class="spinner"><i class="fas fa-spinner fa-spin"></i></span>
+        </button>
+
+      </form>
+    </div>
+
+    <div class="gateway-footer">
+      <i class="fas fa-shield-alt"></i> این تراکنش توسط زرین‌پال رمزگذاری و پردازش می‌شود
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// فرمت کارت
+document.getElementById('cardNumber').addEventListener('input', function(){
+  var v = this.value.replace(/\D/g,'').substring(0,16);
+  this.value = v.replace(/(.{4})/g,'$1 ').trim();
+});
+
+// فرمت تاریخ
+document.getElementById('expiry').addEventListener('input', function(){
+  var v = this.value.replace(/\D/g,'');
+  if(v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2,4);
+  this.value = v;
+});
+
+// نمایش/پنهان CVV2
+document.getElementById('cvvToggle').addEventListener('click', function(){
+  var inp = document.getElementById('cvv2');
+  if(inp.type === 'password'){
+    inp.type = 'text';
+    this.className = 'fas fa-eye-slash';
+  } else {
+    inp.type = 'password';
+    this.className = 'fas fa-eye';
+  }
+});
+
+// تایمر ۱۰ دقیقه
+var totalSec = 600;
+var timerEl = document.getElementById('timerDisplay');
+var timerInterval = setInterval(function(){
+  totalSec--;
+  if(totalSec <= 0){
+    clearInterval(timerInterval);
+    timerEl.textContent = '۰۰:۰۰';
+    alert('زمان پرداخت به پایان رسید. لطفاً دوباره تلاش کنید.');
+    window.location.href = '/appointments/book/';
+    return;
+  }
+  var m = Math.floor(totalSec/60).toString().padStart(2,'0');
+  var s = (totalSec%60).toString().padStart(2,'0');
+  timerEl.textContent = toFarsiNum(m) + ':' + toFarsiNum(s);
+}, 1000);
+
+function toFarsiNum(str){
+  var d = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  return str.replace(/[0-9]/g, function(w){ return d[+w]; });
+}
+
+// اعتبارسنجی
+function validate(){
+  var card = document.getElementById('cardNumber').value.replace(/\s/g,'');
+  var exp  = document.getElementById('expiry').value;
+  var cvv  = document.getElementById('cvv2').value;
+  var mob  = document.getElementById('mobile').value;
+  if(card.length !== 16){ alert('شماره کارت باید ۱۶ رقم باشد.'); return false; }
+  if(exp.length !== 5)  { alert('تاریخ انقضا را به درستی وارد کنید.'); return false; }
+  if(cvv.length < 3)    { alert('CVV2 را وارد کنید.'); return false; }
+  if(mob.length !== 11 || !mob.startsWith('09')){ alert('شماره موبایل معتبر نیست.'); return false; }
+  return true;
+}
+
+// دریافت رمز پویا
+document.getElementById('getOtpBtn').addEventListener('click', function(){
+  if(!validate()) return;
+  var btn = this;
+  btn.classList.add('loading');
+  btn.disabled = true;
+  var mob = document.getElementById('mobile').value;
+  document.getElementById('mobileDisplay').textContent = mob;
+
+  // شبیه‌سازی ارسال OTP (در محیط واقعی API بانک صدا می‌زنی)
+  setTimeout(function(){
+    btn.classList.remove('loading');
+    btn.classList.add('d-none');
+    document.getElementById('otpSection').classList.add('show');
+    document.getElementById('payBtn').classList.remove('d-none');
+    startResendTimer();
+  }, 1500);
+});
+
+// تایمر ارسال مجدد
+function startResendTimer(){
+  var sec = 60;
+  var el = document.getElementById('resendTimer');
+  var btn = document.getElementById('resendBtn');
+  var t = setInterval(function(){
+    sec--;
+    el.textContent = sec;
+    if(sec <= 0){
+      clearInterval(t);
+      btn.disabled = false;
+      btn.innerHTML = 'ارسال مجدد';
+    }
+  }, 1000);
+}
+document.getElementById('resendBtn').addEventListener('click', function(){
+  if(this.disabled) return;
+  this.disabled = true;
+  document.getElementById('resendTimer').textContent = '60';
+  this.innerHTML = 'ارسال مجدد (<span id="resendTimer">60</span>)';
+  startResendTimer();
+});
+
+// پرداخت نهایی
+document.getElementById('paymentForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var otp = document.getElementById('otpInput').value;
+  if(otp.length < 4){ alert('رمز پویا را وارد کنید.'); return; }
+  var btn = document.getElementById('payBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  // ارسال به callback
+  setTimeout(function(){
+    window.location.href = '/appointments/payment/callback/?status=success';
+  }, 2000);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}مدیریت آرایشگران{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-md-2">
+            <div class="sidebar">
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="/reports/"><i class="fas fa-chart-line me-2"></i>داشبورد</a>
+                    <a class="nav-link" href="/reports/appointments/"><i class="fas fa-calendar me-2"></i>نوبت‌ها</a>
+                    <a class="nav-link active" href="/reports/stylists/"><i class="fas fa-user-tie me-2"></i>آرایشگران</a>
+                    <a class="nav-link" href="/reports/inventory/"><i class="fas fa-box me-2"></i>موجودی</a>
+                    <a class="nav-link" href="/admin/"><i class="fas fa-cog me-2"></i>پنل ادمین</a>
+                </nav>
+            </div>
+        </div>
+        <div class="col-md-10">
+            <h3 class="fw-bold mb-4">مدیریت آرایشگران</h3>
+            <div class="row g-3">
+            {% for stylist in stylists %}
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <div class="d-flex align-items-center mb-3">
+                        {% if stylist.user.avatar %}
+                        <img src="{{ stylist.user.avatar.url }}" class="rounded-circle me-3" width="60" height="60" style="object-fit:cover;">
+                        {% else %}
+                        <div class="rounded-circle me-3 d-flex align-items-center justify-content-center" style="width:60px;height:60px;background:var(--secondary);">
+                            <i class="fas fa-user-tie fa-2x" style="color:var(--primary);"></i>
+                        </div>
+                        {% endif %}
+                        <div>
+                            <h6 class="fw-bold mb-0">{{ stylist.user.get_full_name }}</h6>
+                            <small class="text-muted">{{ stylist.experience_years }} سال تجربه</small>
+                        </div>
+                    </div>
+                    <div class="row g-2 text-center">
+                        <div class="col-4">
+                            <div class="fw-bold" style="color:var(--primary);">{{ stylist.total_appointments|default:0 }}</div>
+                            <small class="text-muted">نوبت</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold text-warning">{{ stylist.rating }}</div>
+                            <small class="text-muted">امتیاز</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold text-success">{{ stylist.total_reviews }}</div>
+                            <small class="text-muted">نظر</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

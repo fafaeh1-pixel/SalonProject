@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}سالن زیبایی{% endblock %}</title>
+
+    <!-- Bootstrap 5 RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Vazirmatn -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- تقویم فارسی CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
+
+    <style>
+        :root {
+            --primary: #c27ba0;
+            --primary-dark: #a0537e;
+            --secondary: #f9d5e5;
+            --accent: #e8a0bf;
+            --dark: #2d2d2d;
+            --light-bg: #fdf6f9;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--light-bg);
+            color: var(--dark);
+        }
+
+        /* ناوبار */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        .navbar-brand { font-weight: 700; font-size: 1.4rem; color: white !important; }
+        .navbar .nav-link { color: rgba(255,255,255,0.9) !important; font-weight: 500; }
+        .navbar .nav-link:hover { color: white !important; }
+        .navbar-toggler { border-color: rgba(255,255,255,0.4); }
+        .navbar-toggler-icon { filter: invert(1); }
+
+        /* دکمه‌ها */
+        .btn-primary { background: var(--primary); border-color: var(--primary); }
+        .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+        .btn-outline-primary { color: var(--primary); border-color: var(--primary); }
+        .btn-outline-primary:hover { background: var(--primary); border-color: var(--primary); }
+
+        /* کارت */
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        /* سایدبار */
+        .sidebar {
+            background: white;
+            border-radius: 16px;
+            min-height: 80vh;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .sidebar .nav-link {
+            color: var(--dark);
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            margin-bottom: 0.3rem;
+        }
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: var(--secondary);
+            color: var(--primary-dark);
+        }
+        .sidebar .nav-link i { width: 20px; }
+
+        /* بج وضعیت */
+        .badge-status-pending     { background: #ffc107; color: #000; }
+        .badge-status-confirmed   { background: #0dcaf0; color: #000; }
+        .badge-status-completed   { background: #198754; color: #fff; }
+        .badge-status-cancelled   { background: #dc3545; color: #fff; }
+        .badge-status-in_progress { background: #6610f2; color: #fff; }
+
+        /* فوتر */
+        .footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.8);
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        /* هیرو */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent) 100%);
+            color: white;
+            padding: 4rem 0;
+            border-radius: 0 0 40px 40px;
+        }
+
+        /* تقویم فارسی - استایل سفارشی */
+        .pdp-container {
+            direction: rtl;
+            font-family: 'Vazirmatn', sans-serif !important;
+        }
+        .pdp-header-title-row .pdp-title {
+            font-family: 'Vazirmatn', sans-serif !important;
+        }
+        .pdp-day.pdp-selected,
+        .pdp-day.pdp-selected:hover {
+            background: var(--primary) !important;
+            border-color: var(--primary) !important;
+        }
+        .pdp-day:hover {
+            background: var(--secondary) !important;
+            color: var(--primary-dark) !important;
+        }
+
+        /* درپداون منو */
+        .dropdown-menu {
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border: none;
+        }
+        .dropdown-item:hover {
+            background: var(--secondary);
+            color: var(--primary-dark);
+        }
+
+        /* اسکرول‌بار سفارشی */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--light-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <i class="fas fa-spa me-2"></i>سالن زیبایی ثنا
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/appointments/book/">
+                        <i class="fas fa-calendar-plus me-1"></i>رزرو نوبت
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/services/">
+                        <i class="fas fa-cut me-1"></i>خدمات
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/stylists/">
+                        <i class="fas fa-user-tie me-1"></i>آرایشگران
+                    </a>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                {% if user.is_authenticated %}
+                    {% if user.is_admin %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reports/">
+                            <i class="fas fa-chart-line me-1"></i>داشبورد
+                        </a>
+                    </li>
+                    {% elif user.is_stylist %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/appointments/stylist/calendar/">
+                            <i class="fas fa-calendar me-1"></i>تقویم من
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/appointments/my/">
+                            <i class="fas fa-list me-1"></i>نوبت‌هایم
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/loyalty/">
+                            <i class="fas fa-star me-1"></i>امتیازم
+                        </a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <i class="fas fa-user me-1"></i>
+                            {{ user.get_full_name|default:user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="/accounts/profile/">
+                                    <i class="fas fa-cog me-2"></i>پروفایل
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="/accounts/logout/">
+                                    <i class="fas fa-sign-out-alt me-2"></i>خروج
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/accounts/login/">
+                            <i class="fas fa-sign-in-alt me-1"></i>ورود
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/accounts/register/">
+                            <i class="fas fa-user-plus me-1"></i>ثبت‌نام
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- پیام‌های سیستم -->
+{% if messages %}
+<div class="container mt-3">
+    {% for msg in messages %}
+    <div class="alert alert-{{ msg.tags }} alert-dismissible fade show" role="alert">
+        {{ msg }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="بستن"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- محتوای صفحه -->
+{% block content %}{% endblock %}
+
+<!-- فوتر -->
+<footer class="footer">
+    <div class="container text-center">
+        <p class="mb-1 fw-bold" style="color:#f0c0d8;font-size:1.05rem;">
+            ✦ سالن زیبایی ثنا مقاره عابد ✦
+        </p>
+        <p class="mb-0" style="font-size:.85rem;">
+            سیستم نوبت‌دهی آنلاین &copy; ۱۴۰۳
+        </p>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- jQuery (لازم برای تقویم فارسی) -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<!-- تقویم فارسی -->
+<script src="https://cdn.jsdelivr.net/npm/persian-date@1.1.0/dist/persian-date.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

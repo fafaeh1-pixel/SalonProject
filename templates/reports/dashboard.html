@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block title %}داشبورد مدیریتی{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2">
+            <div class="sidebar">
+                <h6 class="text-muted fw-bold mb-3 small text-uppercase">مدیریت</h6>
+                <nav class="nav flex-column">
+                    <a class="nav-link active" href="/reports/"><i class="fas fa-chart-line me-2"></i>داشبورد</a>
+                    <a class="nav-link" href="/reports/appointments/"><i class="fas fa-calendar me-2"></i>نوبت‌ها</a>
+                    <a class="nav-link" href="/reports/stylists/"><i class="fas fa-user-tie me-2"></i>آرایشگران</a>
+                    <a class="nav-link" href="/reports/inventory/"><i class="fas fa-box me-2"></i>موجودی</a>
+                    <a class="nav-link" href="/admin/"><i class="fas fa-cog me-2"></i>پنل ادمین</a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10">
+            <h3 class="fw-bold mb-4">داشبورد مدیریتی</h3>
+
+            <!-- Stats Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="card p-3 text-center" style="border-right: 4px solid var(--primary);">
+                        <div class="fs-2 fw-bold" style="color:var(--primary);">{{ stats.total_appointments_today }}</div>
+                        <div class="text-muted small">نوبت‌های امروز</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 text-center" style="border-right: 4px solid #198754;">
+                        <div class="fs-2 fw-bold text-success">{{ stats.total_revenue_today|floatformat:0 }}</div>
+                        <div class="text-muted small">درآمد امروز (تومان)</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 text-center" style="border-right: 4px solid #0dcaf0;">
+                        <div class="fs-2 fw-bold text-info">{{ stats.total_customers }}</div>
+                        <div class="text-muted small">کل مشتریان</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 text-center" style="border-right: 4px solid #ffc107;">
+                        <div class="fs-2 fw-bold text-warning">{{ stats.pending_appointments }}</div>
+                        <div class="text-muted small">نوبت در انتظار</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 text-center" style="border-right: 4px solid #6610f2;">
+                        <div class="fs-2 fw-bold text-purple">{{ stats.total_appointments_month }}</div>
+                        <div class="text-muted small">نوبت این ماه</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 text-center" style="border-right: 4px solid #fd7e14;">
+                        <div class="fs-2 fw-bold text-orange">{{ stats.total_revenue_month|floatformat:0 }}</div>
+                        <div class="text-muted small">درآمد این ماه</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 text-center" style="border-right: 4px solid #20c997;">
+                        <div class="fs-2 fw-bold text-teal">{{ stats.total_stylists }}</div>
+                        <div class="text-muted small">تعداد آرایشگران</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 text-center" style="border-right: 4px solid #dc3545;">
+                        <div class="fs-2 fw-bold text-danger">{{ stats.low_stock_products }}</div>
+                        <div class="text-muted small">محصولات کم‌موجودی</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <!-- Today's Appointments -->
+                <div class="col-md-7">
+                    <div class="card p-3">
+                        <h6 class="fw-bold mb-3"><i class="fas fa-calendar-day me-2" style="color:var(--primary);"></i>نوبت‌های امروز</h6>
+                        {% if today_appointments %}
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle">
+                                <thead class="table-light">
+                                    <tr><th>مشتری</th><th>خدمت</th><th>ساعت</th><th>آرایشگر</th><th>وضعیت</th></tr>
+                                </thead>
+                                <tbody>
+                                {% for apt in today_appointments %}
+                                <tr>
+                                    <td class="small">{{ apt.customer.get_full_name }}</td>
+                                    <td class="small">{{ apt.service.name }}</td>
+                                    <td class="small">{{ apt.start_time|time:"H:i" }}</td>
+                                    <td class="small">{{ apt.stylist.user.get_full_name }}</td>
+                                    <td><span class="badge badge-status-{{ apt.status }} rounded-pill small">{{ apt.get_status_display }}</span></td>
+                                </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <p class="text-muted text-center py-3">نوبتی برای امروز وجود ندارد</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Top Services -->
+                <div class="col-md-5">
+                    <div class="card p-3">
+                        <h6 class="fw-bold mb-3"><i class="fas fa-fire me-2 text-danger"></i>پرطرفدارترین خدمات</h6>
+                        {% for svc in top_services %}
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="small">{{ svc.name }}</div>
+                            <span class="badge rounded-pill" style="background:var(--secondary);color:var(--primary-dark);">{{ svc.booking_count }} رزرو</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Stylist Performance -->
+                    <div class="card p-3 mt-3">
+                        <h6 class="fw-bold mb-3"><i class="fas fa-trophy me-2 text-warning"></i>عملکرد آرایشگران</h6>
+                        {% for stylist in stylist_performance %}
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="small">{{ stylist.user.get_full_name }}</div>
+                            <div class="text-end">
+                                <div class="small fw-medium">{{ stylist.completed|default:0 }} خدمت</div>
+                                <div class="text-muted" style="font-size:0.75rem;">{{ stylist.revenue|default:0|floatformat:0 }} تومان</div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

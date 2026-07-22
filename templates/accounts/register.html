@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}ثبت‌نام{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-4">
+                <div class="text-center mb-4">
+                    <i class="fas fa-user-plus fa-3x mb-3" style="color: var(--primary);"></i>
+                    <h3 class="fw-bold">ثبت‌نام مشتری</h3>
+                    <p class="text-muted small">همه فیلدها اجباری هستند</p>
+                </div>
+
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                        <div><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</div>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label class="form-label fw-medium">نام <span class="text-danger">*</span></label>
+                            <input type="text" name="first_name" class="form-control"
+                                   value="{{ form.first_name.value|default:'' }}" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-medium">نام خانوادگی <span class="text-danger">*</span></label>
+                            <input type="text" name="last_name" class="form-control"
+                                   value="{{ form.last_name.value|default:'' }}" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-medium">نام کاربری <span class="text-danger">*</span></label>
+                            <input type="text" name="username" class="form-control"
+                                   value="{{ form.username.value|default:'' }}" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-medium">ایمیل <span class="text-danger">*</span></label>
+                            <input type="email" name="email" class="form-control"
+                                   value="{{ form.email.value|default:'' }}" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-medium">شماره موبایل <span class="text-danger">*</span></label>
+                            <input type="text" name="phone" class="form-control"
+                                   value="{{ form.phone.value|default:'' }}"
+                                   placeholder="09XXXXXXXXX" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-medium">
+                                تاریخ تولد <span class="text-danger">*</span>
+                                <small class="text-muted">(اجباری)</small>
+                            </label>
+                            <input type="date" name="birth_date" class="form-control"
+                                   value="{{ form.birth_date.value|default:'' }}" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-medium">رمز عبور <span class="text-danger">*</span></label>
+                            <input type="password" name="password1" class="form-control" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-medium">تکرار رمز عبور <span class="text-danger">*</span></label>
+                            <input type="password" name="password2" class="form-control" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 btn-lg mt-4">
+                        <i class="fas fa-user-plus me-2"></i>ثبت‌نام
+                    </button>
+                </form>
+                <div class="text-center mt-3">
+                    <small class="text-muted">قبلاً ثبت‌نام کرده‌اید؟
+                        <a href="/accounts/login/" style="color: var(--primary);">وارد شوید</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

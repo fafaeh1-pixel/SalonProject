@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+{% block title %}رزرو نوبت{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="fw-bold mb-4"><i class="fas fa-calendar-plus me-2" style="color:var(--primary);"></i>رزرو نوبت آنلاین</h2>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Step 1: انتخاب خدمت -->
+        <div class="col-md-3">
+            <div class="card p-3 h-100">
+                <h5 class="fw-bold mb-3"><span class="badge rounded-pill me-2" style="background:var(--primary);">۱</span>انتخاب خدمت</h5>
+                <label class="form-label">دسته‌بندی</label>
+                <select class="form-select mb-3" id="categorySelect">
+                    <option value="">انتخاب کنید...</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat.id }}">{{ cat.name }}</option>
+                    {% endfor %}
+                </select>
+                <label class="form-label">خدمت</label>
+                <select class="form-select" id="serviceSelect">
+                    <option value="">ابتدا دسته انتخاب کنید</option>
+                </select>
+                <div id="serviceInfo" class="mt-3 d-none">
+                    <div class="alert alert-info p-2">
+                        <small><strong>مدت زمان:</strong> <span id="serviceDuration"></span> دقیقه</small><br>
+                        <small><strong>قیمت:</strong> <span id="servicePrice"></span> تومان</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: انتخاب آرایشگر -->
+        <div class="col-md-3">
+            <div class="card p-3 h-100">
+                <h5 class="fw-bold mb-3"><span class="badge rounded-pill me-2" style="background:var(--primary);">۲</span>انتخاب آرایشگر</h5>
+                <div class="row g-2" id="stylistList">
+                    {% for stylist in stylists %}
+                    <div class="col-12">
+                        <div class="border rounded-3 p-2 stylist-card" data-id="{{ stylist.id }}" style="cursor:pointer;">
+                            <div class="d-flex align-items-center">
+                                {% if stylist.user.avatar %}
+                                <img src="{{ stylist.user.avatar.url }}" class="rounded-circle me-2" width="40" height="40" style="object-fit:cover;">
+                                {% else %}
+                                <div class="rounded-circle me-2 d-flex align-items-center justify-content-center" style="width:40px;height:40px;background:var(--secondary);">
+                                    <i class="fas fa-user" style="color:var(--primary);"></i>
+                                </div>
+                                {% endif %}
+                                <div>
+                                    <div class="fw-medium small">{{ stylist.user.get_full_name }}</div>
+                                    <div class="text-warning small">
+                                        {% for i in "12345" %}
+                                        {% if forloop.counter <= stylist.rating %}★{% else %}☆{% endif %}
+                                        {% endfor %}
+                                        ({{ stylist.total_reviews }})
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: انتخاب تاریخ -->
+        <div class="col-md-3">
+            <div class="card p-3 h-100">
+                <h5 class="fw-bold mb-3"><span class="badge rounded-pill me-2" style="background:var(--primary);">۳</span>انتخاب تاریخ و ساعت</h5>
+                <label class="form-label">تاریخ</label>
+                <input type="date" class="form-control mb-3" id="dateSelect" min="{{ today }}">
+                <label class="form-label">زمان‌های خالی</label>
+                <div id="slotsContainer">
+                    <p class="text-muted small">ابتدا خدمت، آرایشگر و تاریخ را انتخاب کنید</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: تأیید نهایی -->
+        <div class="col-md-3">
+            <div class="card p-3 h-100">
+                <h5 class="fw-bold mb-3"><span class="badge rounded-pill me-2" style="background:var(--primary);">۴</span>تأیید رزرو</h5>
+                <form method="post" action="/appointments/confirm/" id="bookingForm">
+                    {% csrf_token %}
+                    <input type="hidden" name="stylist_id" id="selectedStylist">
+                    <input type="hidden" name="service_id" id="selectedService">
+                    <input type="hidden" name="date" id="selectedDate">
+                    <input type="hidden" name="time" id="selectedTime">
+                    <div id="summaryBox" class="d-none">
+                        <div class="bg-light rounded-3 p-3 mb-3 small">
+                            <div class="mb-1"><strong>خدمت:</strong> <span id="sumService">-</span></div>
+                            <div class="mb-1"><strong>آرایشگر:</strong> <span id="sumStylist">-</span></div>
+                            <div class="mb-1"><strong>تاریخ:</strong> <span id="sumDate">-</span></div>
+                            <div class="mb-1"><strong>ساعت:</strong> <span id="sumTime">-</span></div>
+                            <div><strong>قیمت:</strong> <span id="sumPrice">-</span> تومان</div>
+                        </div>
+                        <label class="form-label">کد تخفیف (اختیاری)</label>
+                        <input type="text" name="discount_code" class="form-control form-control-sm mb-3" placeholder="کد تخفیف">
+                        <label class="form-label">یادداشت</label>
+                        <textarea name="notes" class="form-control form-control-sm mb-3" rows="2" placeholder="توضیحات اضافی..."></textarea>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-check me-2"></i>تأیید و رزرو
+                        </button>
+                    </div>
+                    <div id="noSummary" class="text-muted small">
+                        <i class="fas fa-info-circle me-1"></i>پس از انتخاب تمام مراحل، خلاصه رزرو اینجا نمایش داده می‌شود.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let selectedStylistName = '';
+let selectedServiceName = '';
+let selectedServicePrice = '';
+
+// Step 1: بارگذاری خدمات
+document.getElementById('categorySelect').addEventListener('change', function() {
+    const catId = this.value;
+    if (!catId) return;
+    fetch(`/appointments/api/services/${catId}/`)
+        .then(r => r.json())
+        .then(data => {
+            const sel = document.getElementById('serviceSelect');
+            sel.innerHTML = '<option value="">انتخاب کنید...</option>';
+            data.services.forEach(s => {
+                sel.innerHTML += `<option value="${s.id}" data-duration="${s.duration}" data-price="${s.price}">${s.name} - ${Number(s.price).toLocaleString('fa')} تومان</option>`;
+            });
+        });
+});
+
+document.getElementById('serviceSelect').addEventListener('change', function() {
+    const opt = this.options[this.selectedIndex];
+    if (opt.value) {
+        document.getElementById('serviceDuration').textContent = opt.dataset.duration;
+        document.getElementById('servicePrice').textContent = Number(opt.dataset.price).toLocaleString('fa');
+        selectedServiceName = opt.text;
+        selectedServicePrice = opt.dataset.price;
+        document.getElementById('serviceInfo').classList.remove('d-none');
+        document.getElementById('selectedService').value = opt.value;
+        loadSlots();
+    }
+});
+
+// Step 2: انتخاب آرایشگر
+document.querySelectorAll('.stylist-card').forEach(card => {
+    card.addEventListener('click', function() {
+        document.querySelectorAll('.stylist-card').forEach(c => c.style.borderColor = '');
+        this.style.borderColor = 'var(--primary)';
+        this.style.background = 'var(--secondary)';
+        document.querySelectorAll('.stylist-card').forEach(c => {
+            if (c !== this) c.style.background = '';
+        });
+        document.getElementById('selectedStylist').value = this.dataset.id;
+        selectedStylistName = this.querySelector('.fw-medium').textContent;
+        loadSlots();
+    });
+});
+
+// Step 3: انتخاب تاریخ
+document.getElementById('dateSelect').addEventListener('change', function() {
+    document.getElementById('selectedDate').value = this.value;
+    loadSlots();
+});
+
+function loadSlots() {
+    const stylistId = document.getElementById('selectedStylist').value;
+    const serviceId = document.getElementById('selectedService').value;
+    const date = document.getElementById('dateSelect').value;
+    if (!stylistId || !serviceId || !date) return;
+    
+    document.getElementById('slotsContainer').innerHTML = '<p class="text-muted small"><i class="fas fa-spinner fa-spin me-1"></i>در حال بارگذاری...</p>';
+    
+    fetch(`/appointments/api/slots/?stylist_id=${stylistId}&service_id=${serviceId}&date=${date}`)
+        .then(r => r.json())
+        .then(data => {
+            const container = document.getElementById('slotsContainer');
+            if (!data.slots.length) {
+                container.innerHTML = '<p class="text-danger small"><i class="fas fa-times-circle me-1"></i>زمان خالی وجود ندارد</p>';
+                return;
+            }
+            container.innerHTML = '<div class="d-flex flex-wrap gap-2">' +
+                data.slots.map(s => `<button type="button" class="btn btn-outline-primary btn-sm slot-btn" data-time="${s.start}">${s.start}</button>`).join('') +
+                '</div>';
+            document.querySelectorAll('.slot-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('btn-primary'));
+                    this.classList.add('btn-primary');
+                    document.getElementById('selectedTime').value = this.dataset.time;
+                    updateSummary();
+                });
+            });
+        });
+}
+
+function updateSummary() {
+    const stylist = document.getElementById('selectedStylist').value;
+    const service = document.getElementById('selectedService').value;
+    const date = document.getElementById('selectedDate').value;
+    const time = document.getElementById('selectedTime').value;
+    if (stylist && service && date && time) {
+        document.getElementById('sumService').textContent = selectedServiceName;
+        document.getElementById('sumStylist').textContent = selectedStylistName;
+        document.getElementById('sumDate').textContent = date;
+        document.getElementById('sumTime').textContent = time;
+        document.getElementById('sumPrice').textContent = Number(selectedServicePrice).toLocaleString('fa');
+        document.getElementById('summaryBox').classList.remove('d-none');
+        document.getElementById('noSummary').classList.add('d-none');
+    }
+}
+</script>
+{% endblock %}

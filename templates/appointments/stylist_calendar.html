@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}تقویم کاری{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <h2 class="fw-bold mb-4"><i class="fas fa-calendar me-2" style="color:var(--primary);"></i>تقویم کاری من</h2>
+    
+    {% if appointments %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>مشتری</th><th>خدمت</th><th>تاریخ</th><th>ساعت</th><th>وضعیت</th><th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for apt in appointments %}
+            <tr>
+                <td>
+                    <div class="fw-medium">{{ apt.customer.get_full_name }}</div>
+                    <small class="text-muted">{{ apt.customer.phone }}</small>
+                </td>
+                <td>{{ apt.service.name }}</td>
+                <td>{{ apt.date }}</td>
+                <td>{{ apt.start_time|time:"H:i" }} - {{ apt.end_time|time:"H:i" }}</td>
+                <td><span class="badge badge-status-{{ apt.status }} rounded-pill">{{ apt.get_status_display }}</span></td>
+                <td>
+                    <form method="post" action="/appointments/stylist/update/{{ apt.id }}/" class="d-inline">
+                        {% csrf_token %}
+                        {% if apt.status == 'confirmed' %}
+                        <button name="status" value="in_progress" class="btn btn-sm btn-info">شروع</button>
+                        <button name="status" value="no_show" class="btn btn-sm btn-warning">حاضر نشد</button>
+                        {% elif apt.status == 'in_progress' %}
+                        <button name="status" value="completed" class="btn btn-sm btn-success">اتمام</button>
+                        {% endif %}
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-calendar-check fa-4x text-muted mb-3"></i>
+        <h5 class="text-muted">نوبت آینده‌ای وجود ندارد</h5>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

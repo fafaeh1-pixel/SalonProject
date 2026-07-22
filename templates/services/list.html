@@ -1,0 +1,358 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+:root {
+  --pink: #c2185b;
+  --pink-light: #f8bbd0;
+  --pink-dark: #880e4f;
+  --bg: #fdf6f9;
+  --surface: #ffffff;
+  --border: #f0d6e4;
+  --text: #2d1a24;
+  --text-muted: #8d6577;
+  --radius: 16px;
+  --shadow: 0 4px 24px rgba(194,24,91,0.10);
+}
+
+.services-page { background: var(--bg); min-height: 80vh; padding-bottom: 60px; }
+
+.services-hero {
+  background: linear-gradient(135deg, #880e4f 0%, #c2185b 50%, #e91e63 100%);
+  padding: 60px 20px 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.services-hero::before {
+  content: "";
+  position: absolute;
+  top: -60px; left: -60px;
+  width: 250px; height: 250px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+.services-hero::after {
+  content: "";
+  position: absolute;
+  bottom: -80px; right: -40px;
+  width: 300px; height: 300px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+.services-hero h1 {
+  color: #fff;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+.services-hero p {
+  color: rgba(255,255,255,0.85);
+  font-size: 15px;
+  position: relative;
+  z-index: 1;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.stat-item {
+  padding: 18px 36px;
+  text-align: center;
+  border-left: 1px solid var(--border);
+  flex: 1;
+  min-width: 140px;
+}
+.stat-item:last-child { border-left: none; }
+.stat-num { font-size: 24px; font-weight: 800; color: var(--pink); }
+.stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+.filter-section {
+  padding: 32px 20px 20px;
+  text-align: center;
+}
+.filter-section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--pink-dark);
+  margin-bottom: 18px;
+}
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tab-btn:hover { border-color: var(--pink); color: var(--pink); background: #fff0f6; }
+.tab-btn.active { background: var(--pink); border-color: var(--pink); color: #fff; box-shadow: 0 2px 12px rgba(194,24,91,0.25); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  padding: 24px 32px 48px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.service-card {
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.22s, box-shadow 0.22s;
+  cursor: pointer;
+  position: relative;
+}
+.service-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(194,24,91,0.18); }
+
+.card-top {
+  padding: 32px 24px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.card-icon {
+  width: 58px; height: 58px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+.card-info { flex: 1; }
+.card-title { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+.card-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+.card-meta {
+  border-top: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.card-price { font-size: 15px; font-weight: 800; color: var(--pink); }
+.card-duration { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+
+.card-tags {
+  padding: 0 24px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.badge-popular {
+  position: absolute;
+  top: 14px; left: 14px;
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.book-btn {
+  display: block;
+  margin: 0 24px 20px;
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-align: center;
+  text-decoration: none;
+}
+.book-btn:hover { background: var(--pink-dark); }
+
+.service-card.hidden { display: none; }
+
+.cta-banner {
+  background: linear-gradient(135deg, #880e4f, #c2185b);
+  border-radius: 20px;
+  padding: 40px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  max-width: 1236px;
+  margin: 0 auto 32px;
+}
+.cta-text h3 { color: #fff; font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+.cta-text p { color: rgba(255,255,255,0.82); font-size: 14px; line-height: 1.6; }
+.cta-btn {
+  background: #fff;
+  color: var(--pink-dark);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 32px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s;
+}
+.cta-btn:hover { background: var(--pink-light); }
+
+@media(max-width:768px){
+  .services-grid { padding: 16px; gap: 14px; }
+  .stat-item { padding: 14px 20px; }
+  .cta-banner { margin: 0 16px 24px; padding: 28px 20px; }
+}
+</style>
+
+<div class="services-page">
+
+  <div class="services-hero">
+    <h1>✂️ خدمات ما</h1>
+    <p>بهترین خدمات زیبایی با بالاترین کیفیت توسط متخصصان مجرب سالن ثنا</p>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">+۲۰</div>
+      <div class="stat-lbl">خدمت تخصصی</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">+۱۵۰۰</div>
+      <div class="stat-lbl">مشتری راضی</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">+۱۲</div>
+      <div class="stat-lbl">متخصص مجرب</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">۵ ⭐</div>
+      <div class="stat-lbl">امتیاز کیفیت</div>
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <h2>دسته‌بندی خدمات</h2>
+    <div class="filter-tabs">
+      <button class="tab-btn active" data-filter="همه">🌸 همه</button>
+      <button class="tab-btn" data-filter="مو">💇 مو</button>
+      <button class="tab-btn" data-filter="آرایش">💄 آرایش</button>
+      <button class="tab-btn" data-filter="ناخن">💅 ناخن</button>
+      <button class="tab-btn" data-filter="مژه">👁 مژه و ابرو</button>
+      <button class="tab-btn" data-filter="پوست">🌿 مراقبت پوست</button>
+    </div>
+  </div>
+
+  <div class="services-grid" id="servicesGrid"></div>
+
+  <div class="cta-banner">
+    <div class="cta-text">
+      <h3>آماده‌ای نوبت بگیری؟</h3>
+      <p>همین الان رزرو کن و از ۱۰٪ تخفیف اولین نوبتت استفاده کن!</p>
+    </div>
+    <a href="/appointments/book/" class="cta-btn">📅 رزرو نوبت</a>
+  </div>
+
+</div>
+
+<script>
+const services = [
+  { cat:"مو", icon:"💇", iconBg:"#fce4ec", title:"رنگ مو", desc:"رنگ‌آمیزی حرفه‌ای با برندهای معتبر اروپایی، شامل مش، هایلایت، بالیاژ و رنگ تمپل.", price:"از ۳۵۰,۰۰۰ تومان", duration:"۱.۵ تا ۳ ساعت", tags:["مش","هایلایت","بالیاژ"], popular:true },
+  { cat:"مو", icon:"✂️", iconBg:"#f3e5f5", title:"کوتاهی مو", desc:"کوتاهی تخصصی بر اساس فرم صورت، شامل لیر، تراش، فرم‌دهی و وزکشی حرفه‌ای.", price:"از ۱۵۰,۰۰۰ تومان", duration:"۴۵ تا ۹۰ دقیقه", tags:["لیر","تراش","شینیون"], popular:false },
+  { cat:"مو", icon:"🌀", iconBg:"#e8f5e9", title:"کراتین و صافی مو", desc:"درمان کراتین برزیلی برای از بین بردن وز، صافی دائمی با مواد اورجینال.", price:"از ۸۰۰,۰۰۰ تومان", duration:"۳ تا ۵ ساعت", tags:["کراتین برزیلی","صافی","ترمیم"], popular:true },
+  { cat:"مو", icon:"💆", iconBg:"#fff8e1", title:"شینیون و بافت", desc:"آرایش مو برای مراسم عروسی، نامزدی و مجالس خاص با طرح‌های متنوع.", price:"از ۴۵۰,۰۰۰ تومان", duration:"۱ تا ۲ ساعت", tags:["عروس","مجلسی","بافت"], popular:false },
+  { cat:"آرایش", icon:"💄", iconBg:"#fce4ec", title:"آرایش عروس", desc:"آرایش کامل عروس با برندهای لوکس شامل آرایش روز و شب.", price:"از ۱,۵۰۰,۰۰۰ تومان", duration:"۲ تا ۳ ساعت", tags:["عروس","لوکس","مانا"], popular:true },
+  { cat:"آرایش", icon:"🪞", iconBg:"#e3f2fd", title:"آرایش مجلسی", desc:"آرایش حرفه‌ای برای مهمانی‌ها و مراسم رسمی، متناسب با سبک پوشش شما.", price:"از ۳۵۰,۰۰۰ تومان", duration:"۶۰ تا ۹۰ دقیقه", tags:["مجلسی","روزانه","کانتور"], popular:false },
+  { cat:"آرایش", icon:"🌸", iconBg:"#fce4ec", title:"اصلاح صورت", desc:"اصلاح کامل صورت شامل ابرو، لب، پیشانی و گونه با نخ تخصصی.", price:"از ۸۰,۰۰۰ تومان", duration:"۳۰ دقیقه", tags:["نخ","وکس","شکل‌دهی"], popular:false },
+  { cat:"ناخن", icon:"💅", iconBg:"#f8bbd0", title:"کاشت ناخن", desc:"کاشت ناخن ژله‌ای، اکریلیک و پودر با ماندگاری بالا و طراحی دلخواه.", price:"از ۲۸۰,۰۰۰ تومان", duration:"۱.۵ تا ۲.۵ ساعت", tags:["ژله‌ای","اکریلیک","طراحی"], popular:true },
+  { cat:"ناخن", icon:"🎨", iconBg:"#e8eaf6", title:"مانیکور و پدیکور", desc:"مانیکور و پدیکور کامل شامل شکل‌دهی، لاک ژل و مراقبت از پوست دست و پا.", price:"از ۱۲۰,۰۰۰ تومان", duration:"۶۰ دقیقه", tags:["مانیکور","پدیکور","لاک ژل"], popular:false },
+  { cat:"ناخن", icon:"✨", iconBg:"#fff9c4", title:"طراحی ناخن", desc:"طراحی هنری ناخن با نقوش متنوع، ناخن هنری و تزئینات استون.", price:"از ۵۰,۰۰۰ تومان", duration:"۳۰ تا ۶۰ دقیقه", tags:["طرح","ناخن هنری","استون"], popular:false },
+  { cat:"مژه", icon:"👁", iconBg:"#e0f2f1", title:"اکستنشن مژه", desc:"اکستنشن مژه کلاسیک، والیوم و مگاوالیوم با مواد باکیفیت کره‌ای.", price:"از ۴۵۰,۰۰۰ تومان", duration:"۱.۵ تا ۳ ساعت", tags:["کلاسیک","والیوم","مگا والیوم"], popular:true },
+  { cat:"مژه", icon:"🌟", iconBg:"#fce4ec", title:"لیفت و لمینت مژه", desc:"لیفت و لمینت مژه برای فر دائمی طبیعی، بدون نیاز به ریمل روزانه.", price:"از ۲۸۰,۰۰۰ تومان", duration:"۶۰ دقیقه", tags:["لیفت","لمینت","بوتاکس مژه"], popular:false },
+  { cat:"مژه", icon:"🌿", iconBg:"#f1f8e9", title:"لمینت و هایلایت ابرو", desc:"لمینت ابرو برای انعطاف و فرم‌دهی دائمی، هایلایت ابرو با رنگ‌های طبیعی.", price:"از ۲۰۰,۰۰۰ تومان", duration:"۴۵ دقیقه", tags:["لمینت","هایلایت","رنگ ابرو"], popular:false },
+  { cat:"پوست", icon:"🧖", iconBg:"#e8f5e9", title:"پاکسازی پوست", desc:"پاکسازی عمیق پوست با دستگاه‌های حرفه‌ای، استخراج جوش و مراقبت ویژه.", price:"از ۳۵۰,۰۰۰ تومان", duration:"۶۰ تا ۹۰ دقیقه", tags:["پاکسازی","جوش","مراقبت"], popular:true },
+  { cat:"پوست", icon:"💆", iconBg:"#e1f5fe", title:"مزوتراپی", desc:"تزریق کوکتل‌های ویتامینه برای جوان‌سازی پوست، روشن‌کنندگی و مرطوب‌سازی عمیق.", price:"از ۱,۲۰۰,۰۰۰ تومان", duration:"۴۵ دقیقه", tags:["جوان‌سازی","درمانی","ویتامینه"], popular:false },
+  { cat:"پوست", icon:"✨", iconBg:"#fff3e0", title:"میکرودرم و لایه‌برداری", desc:"لایه‌برداری شیمیایی و میکرودرم‌ابریژن برای از بین بردن لک، جای جوش و یکنواختی پوست.", price:"از ۴۵۰,۰۰۰ تومان", duration:"۶۰ دقیقه", tags:["لک","یکنواختی","لایه‌برداری"], popular:false },
+  { cat:"پوست", icon:"🌿", iconBg:"#f9fbe7", title:"ماسک‌های درمانی", desc:"ماسک‌های تخصصی کلاژن‌ساز، روشن‌کننده و ضدچروک متناسب با نوع پوست.", price:"از ۱۸۰,۰۰۰ تومان", duration:"۴۵ دقیقه", tags:["کلاژن","ضدچروک","طبیعی"], popular:false },
+];
+
+function makeCard(s) {
+  return `
+    <div class="service-card" data-cat="${s.cat}">
+      ${s.popular ? '<span class="badge-popular">⭐ پرطرفدار</span>' : ''}
+      <div class="card-top">
+        <div class="card-icon" style="background:${s.iconBg}">${s.icon}</div>
+        <div class="card-info">
+          <div class="card-title">${s.title}</div>
+          <div class="card-desc">${s.desc}</div>
+        </div>
+      </div>
+      <div class="card-tags">
+        ${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+      </div>
+      <div class="card-meta">
+        <div class="card-price">💰 ${s.price}</div>
+        <div class="card-duration">⏱ ${s.duration}</div>
+      </div>
+      <a href="/appointments/book/" class="book-btn">رزرو این خدمت</a>
+    </div>
+  `;
+}
+
+function renderServices(list) {
+  document.getElementById('servicesGrid').innerHTML = list.map(makeCard).join('');
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const f = this.dataset.filter;
+    renderServices(f === 'همه' ? services : services.filter(s => s.cat === f));
+  });
+});
+
+renderServices(services);
+</script>
+{% endblock %}

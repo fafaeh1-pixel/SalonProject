@@ -1,0 +1,650 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+:root {
+  --pink: #c2185b;
+  --pink-light: #f8bbd0;
+  --pink-dark: #880e4f;
+  --bg: #fdf6f9;
+  --surface: #ffffff;
+  --border: #f0d6e4;
+  --text: #2d1a24;
+  --text-muted: #8d6577;
+  --star: #f4a726;
+  --radius: 18px;
+  --shadow: 0 4px 24px rgba(194,24,91,0.10);
+}
+
+* { box-sizing: border-box; }
+
+body { font-family: 'Vazirmatn', Tahoma, sans-serif; background: var(--bg); color: var(--text); }
+
+/* ─── TABS ─────────────────────────────────────── */
+.page-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  background: #fff;
+  border-bottom: 2px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.page-tab-btn {
+  flex: 1;
+  max-width: 220px;
+  padding: 16px 24px;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+.page-tab-btn.active {
+  color: var(--pink);
+  border-bottom-color: var(--pink);
+  background: #fff0f6;
+}
+.page-tab-btn:hover { color: var(--pink); background: #fff5f8; }
+
+.page-section { display: none; }
+.page-section.active { display: block; }
+
+/* ─── SERVICES HERO ────────────────────────────── */
+.services-hero {
+  background: linear-gradient(135deg, #880e4f 0%, #c2185b 50%, #e91e63 100%);
+  padding: 60px 20px 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.services-hero::before {
+  content: "";
+  position: absolute;
+  top: -60px; left: -60px;
+  width: 250px; height: 250px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+.services-hero::after {
+  content: "";
+  position: absolute;
+  bottom: -80px; right: -40px;
+  width: 300px; height: 300px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+.services-hero h1 {
+  color: #fff;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+.services-hero p {
+  color: rgba(255,255,255,0.85);
+  font-size: 15px;
+  position: relative;
+  z-index: 1;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ─── STATS BAR ────────────────────────────────── */
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.stat-item {
+  padding: 18px 36px;
+  text-align: center;
+  border-left: 1px solid var(--border);
+  flex: 1;
+  min-width: 140px;
+}
+.stat-item:last-child { border-left: none; }
+.stat-num { font-size: 24px; font-weight: 800; color: var(--pink); }
+.stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+/* ─── FILTER TABS ──────────────────────────────── */
+.filter-section {
+  padding: 32px 20px 20px;
+  text-align: center;
+}
+.filter-section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--pink-dark);
+  margin-bottom: 18px;
+}
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 0 20px 28px;
+}
+.tab-btn {
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tab-btn:hover { border-color: var(--pink); color: var(--pink); background: #fff0f6; }
+.tab-btn.active {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(194,24,91,0.25);
+}
+
+/* ─── SERVICES GRID ────────────────────────────── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  padding: 24px 32px 48px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.service-card {
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.22s, box-shadow 0.22s;
+  position: relative;
+}
+.service-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(194,24,91,0.18); }
+.card-top {
+  padding: 32px 24px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.card-icon {
+  width: 58px; height: 58px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+.card-info { flex: 1; }
+.card-title { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+.card-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+.card-meta {
+  border-top: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.card-price { font-size: 15px; font-weight: 800; color: var(--pink); }
+.card-duration { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+.card-tags {
+  padding: 0 24px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.badge-popular {
+  position: absolute;
+  top: 14px; left: 14px;
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.book-btn {
+  display: block;
+  margin: 0 24px 20px;
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-align: center;
+  text-decoration: none;
+}
+.book-btn:hover { background: var(--pink-dark); }
+
+/* ─── CTA BANNER ───────────────────────────────── */
+.cta-banner {
+  background: linear-gradient(135deg, #880e4f, #c2185b);
+  border-radius: 20px;
+  padding: 40px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  max-width: 1236px;
+  margin: 0 auto 48px;
+}
+.cta-text h3 { color: #fff; font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+.cta-text p { color: rgba(255,255,255,0.82); font-size: 14px; line-height: 1.6; }
+.cta-btn {
+  background: #fff;
+  color: var(--pink-dark);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 32px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s;
+}
+.cta-btn:hover { background: var(--pink-light); }
+
+/* ─── STYLISTS SECTION ─────────────────────────── */
+.stylists-section { background: var(--bg); padding-bottom: 60px; }
+
+.page-header {
+  text-align: center;
+  padding: 40px 20px 24px;
+}
+.page-header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--pink-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.page-header p { color: var(--text-muted); font-size: 14px; }
+
+.stylists-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+  padding: 0 28px 48px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.stylist-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+.stylist-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(194,24,91,0.16); }
+.card-avatar {
+  height: 140px;
+  background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--pink-dark);
+}
+.specialty-badge {
+  position: absolute;
+  bottom: 12px; right: 12px;
+  background: var(--pink);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.card-body { padding: 18px; }
+.card-name { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.card-exp { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+.stars-row { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+.stars { display: flex; gap: 2px; }
+.star { color: var(--star); font-size: 15px; }
+.star.empty { color: #ddd; }
+.rating-num { font-size: 13px; font-weight: 700; color: var(--text-muted); }
+.schedule-row {
+  background: #fdf0f5;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.schedule-row .s-label { font-weight: 700; color: var(--pink-dark); font-size: 11px; }
+.skills-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.skill-tag {
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.reviews-toggle {
+  width: 100%;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s;
+}
+.reviews-toggle:hover { background: var(--bg); border-color: var(--pink); }
+.toggle-arrow { transition: transform 0.3s; font-size: 11px; }
+.reviews-toggle.open .toggle-arrow { transform: rotate(180deg); }
+.reviews-panel { display: none; padding: 14px 0 0; }
+.reviews-panel.open { display: block; animation: slideDown 0.3s ease; }
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.review-item {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+}
+.review-item:last-child { border-bottom: none; }
+.review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.review-name { font-weight: 700; color: var(--text); font-size: 12px; }
+.review-date { font-size: 11px; color: var(--text-muted); }
+.review-stars { font-size: 12px; margin-bottom: 4px; }
+.review-text { color: var(--text-muted); line-height: 1.6; font-size: 12.5px; }
+
+@media (max-width: 768px) {
+  .services-grid { padding: 16px; gap: 14px; }
+  .stylists-grid { grid-template-columns: 1fr; padding: 0 14px 32px; gap: 14px; }
+  .stat-item { padding: 14px 20px; }
+  .cta-banner { margin: 0 16px 24px; padding: 28px 20px; }
+}
+</style>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--                    PAGE TAB SWITCHER                   -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page-tabs">
+  <button class="page-tab-btn active" data-target="services-section">✂️ خدمات ما</button>
+  <button class="page-tab-btn" data-target="stylists-section">👩 آرایشگران ما</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--                    SERVICES SECTION                    -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="services-section" class="page-section active">
+
+  <div class="services-hero">
+    <h1>✂️ خدمات ما</h1>
+    <p>بهترین خدمات زیبایی با بالاترین کیفیت توسط متخصصان مجرب سالن ثنا</p>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">+۲۰</div><div class="stat-lbl">خدمت تخصصی</div></div>
+    <div class="stat-item"><div class="stat-num">+۱۵۰۰</div><div class="stat-lbl">مشتری راضی</div></div>
+    <div class="stat-item"><div class="stat-num">+۱۲</div><div class="stat-lbl">متخصص مجرب</div></div>
+    <div class="stat-item"><div class="stat-num">۵ ⭐</div><div class="stat-lbl">امتیاز کیفیت</div></div>
+  </div>
+
+  <div class="filter-section">
+    <h2>دسته‌بندی خدمات</h2>
+    <div class="filter-tabs" id="serviceFilters">
+      <button class="tab-btn active" data-filter="همه">🌸 همه</button>
+      <button class="tab-btn" data-filter="مو">💇 مو</button>
+      <button class="tab-btn" data-filter="آرایش">💄 آرایش</button>
+      <button class="tab-btn" data-filter="ناخن">💅 ناخن</button>
+      <button class="tab-btn" data-filter="مژه">👁 مژه و ابرو</button>
+      <button class="tab-btn" data-filter="پوست">🌿 مراقبت پوست</button>
+    </div>
+  </div>
+
+  <div class="services-grid" id="servicesGrid"></div>
+
+  <div class="cta-banner">
+    <div class="cta-text">
+      <h3>آماده‌ای نوبت بگیری؟</h3>
+      <p>همین الان رزرو کن و از ۱۰٪ تخفیف اولین نوبتت استفاده کن!</p>
+    </div>
+    <a href="/appointments/book/" class="cta-btn">📅 رزرو نوبت</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--                   STYLISTS SECTION                     -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="stylists-section" class="page-section stylists-section">
+
+  <div class="page-header">
+    <h1>👩 آرایشگران ما</h1>
+    <p>با تیم متخصص سالن زیبایی ثنا آشنا شوید</p>
+  </div>
+
+  <div class="filter-tabs" id="stylistFilters" style="justify-content:center; padding-bottom:28px;">
+    <button class="tab-btn active" data-filter="همه">همه</button>
+    <button class="tab-btn" data-filter="رنگ مو">رنگ مو</button>
+    <button class="tab-btn" data-filter="کوتاهی مو">کوتاهی مو</button>
+    <button class="tab-btn" data-filter="آرایش">آرایش</button>
+    <button class="tab-btn" data-filter="لیفت مژه و ابرو">لیفت مژه و ابرو</button>
+    <button class="tab-btn" data-filter="ناخن">ناخن</button>
+    <button class="tab-btn" data-filter="مراقبت پوست">مراقبت پوست</button>
+    <button class="tab-btn" data-filter="مژه">مژه</button>
+    <button class="tab-btn" data-filter="ابرو">ابرو</button>
+  </div>
+
+  <div class="stylists-grid" id="stylistsGrid"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--                       SCRIPTS                          -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<script>
+/* ── DATA: SERVICES ── */
+const services = [
+  { cat:"مو",    icon:"💇", iconBg:"#fce4ec", title:"رنگ مو",           desc:"رنگ‌آمیزی حرفه‌ای با برندهای معتبر اروپایی، شامل مش، هایلایت، بالیاژ و رنگ تمپل.", price:"از ۳۵۰,۰۰۰ تومان", duration:"۱.۵ تا ۳ ساعت",    tags:["مش","هایلایت","بالیاژ"],            popular:true  },
+  { cat:"مو",    icon:"✂️", iconBg:"#f3e5f5", title:"کوتاهی مو",        desc:"کوتاهی تخصصی بر اساس فرم صورت، شامل لیر، تراش، فرم‌دهی و وزکشی حرفه‌ای.",         price:"از ۱۵۰,۰۰۰ تومان", duration:"۴۵ تا ۹۰ دقیقه",   tags:["لیر","تراش","شینیون"],              popular:false },
+  { cat:"مو",    icon:"🌀", iconBg:"#e8f5e9", title:"کراتین و صافی مو", desc:"درمان کراتین برزیلی برای از بین بردن وز، صافی دائمی با مواد اورجینال.",             price:"از ۸۰۰,۰۰۰ تومان", duration:"۳ تا ۵ ساعت",       tags:["کراتین برزیلی","صافی","ترمیم"],    popular:true  },
+  { cat:"مو",    icon:"💆", iconBg:"#fff8e1", title:"شینیون و بافت",    desc:"آرایش مو برای مراسم عروسی، نامزدی و مجالس خاص با طرح‌های متنوع.",                   price:"از ۴۵۰,۰۰۰ تومان", duration:"۱ تا ۲ ساعت",       tags:["عروس","مجلسی","بافت"],             popular:false },
+  { cat:"آرایش", icon:"💄", iconBg:"#fce4ec", title:"آرایش عروس",       desc:"آرایش کامل عروس با برندهای لوکس شامل آرایش روز و شب.",                               price:"از ۱,۵۰۰,۰۰۰ تومان",duration:"۲ تا ۳ ساعت",       tags:["عروس","لوکس","مانا"],              popular:true  },
+  { cat:"آرایش", icon:"🪞", iconBg:"#e3f2fd", title:"آرایش مجلسی",     desc:"آرایش حرفه‌ای برای مهمانی‌ها و مراسم رسمی، متناسب با سبک پوشش شما.",                price:"از ۳۵۰,۰۰۰ تومان", duration:"۶۰ تا ۹۰ دقیقه",   tags:["مجلسی","روزانه","کانتور"],         popular:false },
+  { cat:"آرایش", icon:"🌸", iconBg:"#fce4ec", title:"اصلاح صورت",      desc:"اصلاح کامل صورت شامل ابرو، لب، پیشانی و گونه با نخ تخصصی.",                         price:"از ۸۰,۰۰۰ تومان",  duration:"۳۰ دقیقه",          tags:["نخ","وکس","شکل‌دهی"],              popular:false },
+  { cat:"ناخن",  icon:"💅", iconBg:"#f8bbd0", title:"کاشت ناخن",       desc:"کاشت ناخن ژله‌ای، اکریلیک و پودر با ماندگاری بالا و طراحی دلخواه.",                 price:"از ۲۸۰,۰۰۰ تومان", duration:"۱.۵ تا ۲.۵ ساعت",  tags:["ژله‌ای","اکریلیک","طراحی"],        popular:true  },
+  { cat:"ناخن",  icon:"🎨", iconBg:"#e8eaf6", title:"مانیکور و پدیکور",desc:"مانیکور و پدیکور کامل شامل شکل‌دهی، لاک ژل و مراقبت از پوست دست و پا.",            price:"از ۱۲۰,۰۰۰ تومان", duration:"۶۰ دقیقه",          tags:["مانیکور","پدیکور","لاک ژل"],       popular:false },
+  { cat:"ناخن",  icon:"✨", iconBg:"#fff9c4", title:"طراحی ناخن",       desc:"طراحی هنری ناخن با نقوش متنوع، ناخن هنری و تزئینات استون.",                        price:"از ۵۰,۰۰۰ تومان",  duration:"۳۰ تا ۶۰ دقیقه",   tags:["طرح","ناخن هنری","استون"],         popular:false },
+  { cat:"مژه",   icon:"👁", iconBg:"#e0f2f1", title:"اکستنشن مژه",     desc:"اکستنشن مژه کلاسیک، والیوم و مگاوالیوم با مواد باکیفیت کره‌ای.",                   price:"از ۴۵۰,۰۰۰ تومان", duration:"۱.۵ تا ۳ ساعت",    tags:["کلاسیک","والیوم","مگا والیوم"],    popular:true  },
+  { cat:"مژه",   icon:"🌟", iconBg:"#fce4ec", title:"لیفت و لمینت مژه",desc:"لیفت و لمینت مژه برای فر دائمی طبیعی، بدون نیاز به ریمل روزانه.",                  price:"از ۲۸۰,۰۰۰ تومان", duration:"۶۰ دقیقه",          tags:["لیفت","لمینت","بوتاکس مژه"],      popular:false },
+  { cat:"مژه",   icon:"🌿", iconBg:"#f1f8e9", title:"لمینت و هایلایت ابرو",desc:"لمینت ابرو برای انعطاف و فرم‌دهی دائمی، هایلایت ابرو با رنگ‌های طبیعی.",     price:"از ۲۰۰,۰۰۰ تومان", duration:"۴۵ دقیقه",          tags:["لمینت","هایلایت","رنگ ابرو"],     popular:false },
+  { cat:"پوست",  icon:"🧖", iconBg:"#e8f5e9", title:"پاکسازی پوست",    desc:"پاکسازی عمیق پوست با دستگاه‌های حرفه‌ای، استخراج جوش و مراقبت ویژه.",             price:"از ۳۵۰,۰۰۰ تومان", duration:"۶۰ تا ۹۰ دقیقه",   tags:["پاکسازی","جوش","مراقبت"],          popular:true  },
+  { cat:"پوست",  icon:"💆", iconBg:"#e1f5fe", title:"مزوتراپی",         desc:"تزریق کوکتل‌های ویتامینه برای جوان‌سازی پوست، روشن‌کنندگی و مرطوب‌سازی عمیق.",  price:"از ۱,۲۰۰,۰۰۰ تومان",duration:"۴۵ دقیقه",          tags:["جوان‌سازی","درمانی","ویتامینه"],   popular:false },
+  { cat:"پوست",  icon:"✨", iconBg:"#fff3e0", title:"میکرودرم و لایه‌برداری",desc:"لایه‌برداری شیمیایی و میکرودرم‌ابریژن برای از بین بردن لک و جای جوش.",     price:"از ۴۵۰,۰۰۰ تومان", duration:"۶۰ دقیقه",          tags:["لک","یکنواختی","لایه‌برداری"],    popular:false },
+  { cat:"پوست",  icon:"🌿", iconBg:"#f9fbe7", title:"ماسک‌های درمانی", desc:"ماسک‌های تخصصی کلاژن‌ساز، روشن‌کننده و ضدچروک متناسب با نوع پوست.",              price:"از ۱۸۰,۰۰۰ تومان", duration:"۴۵ دقیقه",          tags:["کلاژن","ضدچروک","طبیعی"],          popular:false },
+];
+
+/* ── DATA: STYLISTS ── */
+const stylists = [
+  { name:"زهرا صادقی",   exp:"۷ سال سابقه کاری", specialty:"رنگ مو",         avatarText:"زص", skills:["رنگ مو","مش و بالیاژ","هایلایت"],         rating:4.8, reviews_count:34, days:"شنبه تا دوشنبه",       hours:"۰۹:۰۰ تا ۱۳:۰۰", reviews:[{name:"مریم احمدی",date:"۱۴۰۳/۰۲/۱۵",stars:5,text:"خیلی حرفه‌ای رنگ زد، عالی بود!"},{name:"سارا کریمی",date:"۱۴۰۳/۰۳/۰۲",stars:5,text:"بهترین رنگ موی عمرم رو اینجا زدم."},{name:"نازنین رضایی",date:"۱۴۰۳/۰۳/۱۸",stars:4,text:"خوب بود، ولی کمی دیر شد."}] },
+  { name:"فاطمه محمدی",  exp:"۵ سال سابقه کاری", specialty:"کوتاهی مو",      avatarText:"فم", skills:["کوتاهی مو","فرم‌دهی","شینیون"],           rating:4.6, reviews_count:28, days:"یکشنبه تا چهارشنبه",   hours:"۱۰:۰۰ تا ۱۸:۰۰", reviews:[{name:"الهه نوری",date:"۱۴۰۳/۰۱/۲۰",stars:5,text:"کوتاهی موهام خیلی قشنگ شد."},{name:"شیما علوی",date:"۱۴۰۳/۰۲/۰۸",stars:4,text:"راضی بودم، دقیق کار می‌کنه."}] },
+  { name:"سمانه رضایی",  exp:"۴ سال سابقه کاری", specialty:"آرایش",           avatarText:"سر", skills:["آرایش عروس","آرایش مجلسی","اصلاح صورت"], rating:4.9, reviews_count:52, days:"دوشنبه تا پنجشنبه",    hours:"۰۸:۰۰ تا ۱۴:۰۰", reviews:[{name:"پریسا موسوی",date:"۱۴۰۳/۰۱/۰۵",stars:5,text:"آرایش عروسم فوق‌العاده بود!"},{name:"مینا جعفری",date:"۱۴۰۳/۰۲/۱۲",stars:5,text:"دستش طلاست واقعاً."}] },
+  { name:"نیلوفر کاظمی", exp:"۳ سال سابقه کاری", specialty:"لیفت مژه و ابرو",avatarText:"نک", skills:["لیفت مژه","لمینت ابرو","هایلایت ابرو"],  rating:4.7, reviews_count:19, days:"شنبه تا سه‌شنبه",      hours:"۱۱:۰۰ تا ۱۹:۰۰", reviews:[{name:"آتنا صفری",date:"۱۴۰۳/۰۲/۲۵",stars:5,text:"لیفت مژه‌ام خیلی طبیعی شد."},{name:"گلناز امینی",date:"۱۴۰۳/۰۳/۰۵",stars:4,text:"کار دقیقی داره، راضیم."}] },
+  { name:"مهسا توکلی",   exp:"۶ سال سابقه کاری", specialty:"ناخن",            avatarText:"مت", skills:["ناخن ژله‌ای","ناخن اکریلیک","طراحی ناخن"],rating:4.5, reviews_count:41, days:"یکشنبه تا پنجشنبه",    hours:"۰۹:۳۰ تا ۱۷:۳۰", reviews:[{name:"فریده حسن‌زاده",date:"۱۴۰۳/۰۱/۱۵",stars:5,text:"طراحی ناخنام خیلی خلاقانه بود!"},{name:"سوده ملکی",date:"۱۴۰۳/۰۲/۰۳",stars:4,text:"تمیز و دقیق کار می‌کنه."}] },
+  { name:"شادی ابراهیمی", exp:"۸ سال سابقه کاری",specialty:"مراقبت پوست",    avatarText:"شا", skills:["پاکسازی پوست","ماسک درمانی","لیزر موهای زائد"],rating:4.9,reviews_count:63,days:"شنبه تا چهارشنبه",hours:"۱۰:۰۰ تا ۱۶:۰۰",reviews:[{name:"زینب قاسمی",date:"۱۴۰۳/۰۱/۲۸",stars:5,text:"پوستم بعد از پاکسازی مثل ابریشم شد."},{name:"لیلا صادق‌پور",date:"۱۴۰۳/۰۲/۱۴",stars:5,text:"متخصصه واقعاً، جای دیگه نمیرم."}] },
+  { name:"زهرا احمدی",   exp:"۶ سال سابقه کاری", specialty:"ناخن",            avatarText:"زا", skills:["کاشت ناخن","ژلیش","طراحی ناخن"],           rating:5.0, reviews_count:45, days:"شنبه تا سه‌شنبه",      hours:"۱۰:۰۰ تا ۱۴:۰۰", reviews:[{name:"الهام",date:"۱۴۰۳/۰۳/۱۰",stars:5,text:"خیلی تمیز و حرفه‌ای کار کرد."},{name:"شیوا",date:"۱۴۰۳/۰۳/۱۸",stars:5,text:"طراحی ناخن‌هام عالی شد."}] },
+  { name:"سارا رضایی",   exp:"۴ سال سابقه کاری", specialty:"ناخن",            avatarText:"سر", skills:["مانیکور","پدیکور","ژلیش"],                 rating:4.0, reviews_count:32, days:"یکشنبه تا چهارشنبه",   hours:"۱۱:۰۰ تا ۱۷:۰۰", reviews:[{name:"رعنا",date:"۱۴۰۳/۰۲/۱۲",stars:4,text:"کارش خوب و مرتب بود."}] },
+  { name:"مریم کریمی",   exp:"۸ سال سابقه کاری", specialty:"ناخن",            avatarText:"مک", skills:["کاشت پودر","ترمیم","طراحی"],               rating:5.0, reviews_count:61, days:"شنبه تا پنجشنبه",      hours:"۰۹:۰۰ تا ۱۵:۰۰", reviews:[{name:"ترانه",date:"۱۴۰۳/۰۱/۲۲",stars:5,text:"از همه بهتر بود."}] },
+  { name:"نگار حسینی",   exp:"۵ سال سابقه کاری", specialty:"ناخن",            avatarText:"نح", skills:["کاشت","ژلیش","دیزاین"],                    rating:5.0, reviews_count:37, days:"شنبه و دوشنبه",        hours:"۰۹:۳۰ تا ۱۳:۳۰", reviews:[{name:"پونه",date:"۱۴۰۳/۰۳/۰۵",stars:5,text:"عاشق کارشم."}] },
+  { name:"لیلا موسوی",   exp:"۷ سال سابقه کاری", specialty:"مژه",             avatarText:"لم", skills:["اکستنشن مژه","والیوم","ترمیم مژه"],        rating:5.0, reviews_count:52, days:"شنبه تا چهارشنبه",     hours:"۱۰:۰۰ تا ۱۶:۰۰", reviews:[{name:"آرزو",date:"۱۴۰۳/۰۲/۲۶",stars:5,text:"اکستنشنش خیلی طبیعی شد."}] },
+  { name:"ریحانه هاشمی", exp:"۶ سال سابقه کاری", specialty:"مژه",             avatarText:"ره", skills:["لیفت مژه","لمینت","بوتاکس مژه"],           rating:5.0, reviews_count:43, days:"یکشنبه تا سه‌شنبه",    hours:"۰۹:۰۰ تا ۱۳:۰۰", reviews:[{name:"سپیده",date:"۱۴۰۳/۰۳/۰۶",stars:5,text:"خیلی حرفه‌ای بود."}] },
+  { name:"آتنا جعفری",   exp:"۹ سال سابقه کاری", specialty:"مژه",             avatarText:"آج", skills:["اکستنشن والیوم","مگاوالیوم","لیفت"],       rating:5.0, reviews_count:67, days:"شنبه تا پنجشنبه",      hours:"۰۸:۳۰ تا ۱۴:۳۰", reviews:[{name:"هستی",date:"۱۴۰۳/۰۱/۲۹",stars:5,text:"بی‌نظیر بود."}] },
+  { name:"شیرین علوی",   exp:"۴ سال سابقه کاری", specialty:"مژه",             avatarText:"شع", skills:["اکستنشن کلاسیک","ترمیم","لیفت"],           rating:4.0, reviews_count:29, days:"دوشنبه تا پنجشنبه",    hours:"۱۲:۰۰ تا ۱۸:۰۰", reviews:[{name:"ندا",date:"۱۴۰۳/۰۲/۱۸",stars:4,text:"خوب بود."}] },
+  { name:"گلناز زارعی",  exp:"۵ سال سابقه کاری", specialty:"ابرو",            avatarText:"گز", skills:["اصلاح ابرو","قرینه‌سازی","رنگ ابرو"],      rating:5.0, reviews_count:40, days:"شنبه تا سه‌شنبه",      hours:"۰۹:۰۰ تا ۱۳:۰۰", reviews:[{name:"الهام",date:"۱۴۰۳/۰۳/۱۶",stars:5,text:"ابروهام فوق‌العاده شد."}] },
+  { name:"ترانه شریفی",  exp:"۳ سال سابقه کاری", specialty:"ابرو",            avatarText:"تش", skills:["وکس ابرو","رنگ ابرو","اصلاح"],             rating:4.0, reviews_count:25, days:"یکشنبه تا چهارشنبه",   hours:"۱۱:۰۰ تا ۱۶:۰۰", reviews:[{name:"پرستو",date:"۱۴۰۳/۰۳/۰۸",stars:4,text:"مرتب و تمیز بود."}] },
+];
+
+/* ── HELPERS ── */
+function makeStars(rating) {
+  let h = '';
+  for (let i = 1; i <= 5; i++)
+    h += i <= Math.round(rating) ? '<span class="star">★</span>' : '<span class="star empty">★</span>';
+  return h;
+}
+
+/* ── RENDER: SERVICES ── */
+function makeServiceCard(s) {
+  return `
+    <div class="service-card" data-cat="${s.cat}">
+      ${s.popular ? '<span class="badge-popular">⭐ پرطرفدار</span>' : ''}
+      <div class="card-top">
+        <div class="card-icon" style="background:${s.iconBg}">${s.icon}</div>
+        <div class="card-info">
+          <div class="card-title">${s.title}</div>
+          <div class="card-desc">${s.desc}</div>
+        </div>
+      </div>
+      <div class="card-tags">${s.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="card-meta">
+        <div class="card-price">💰 ${s.price}</div>
+        <div class="card-duration">⏱ ${s.duration}</div>
+      </div>
+      <a href="/appointments/book/" class="book-btn">رزرو این خدمت</a>
+    </div>`;
+}
+
+function renderServices(list) {
+  document.getElementById('servicesGrid').innerHTML = list.map(makeServiceCard).join('');
+}
+
+/* ── RENDER: STYLISTS ── */
+function makeStylistCard(s) {
+  const reviews = s.reviews.map(r => `
+    <div class="review-item">
+      <div class="review-header">
+        <span class="review-name">👤 ${r.name}</span>
+        <span class="review-date">${r.date}</span>
+      </div>
+      <div class="review-stars">${makeStars(r.stars)}</div>
+      <div class="review-text">${r.text}</div>
+    </div>`).join('');
+
+  return `
+    <div class="stylist-card" data-specialty="${s.specialty}">
+      <div class="card-avatar">
+        <span>${s.avatarText}</span>
+        <span class="specialty-badge">${s.specialty}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${s.name}</div>
+        <div class="card-exp">⏱ ${s.exp}</div>
+        <div class="stars-row">
+          <div class="stars">${makeStars(s.rating)}</div>
+          <span class="rating-num">${s.rating} (${s.reviews_count} نظر)</span>
+        </div>
+        <div class="schedule-row">
+          <span class="s-label">ساعات کاری</span>
+          <span>📅 ${s.days}</span>
+          <span>🕒 ${s.hours}</span>
+        </div>
+        <div class="skills-row">${s.skills.map(sk=>`<span class="skill-tag">${sk}</span>`).join('')}</div>
+        <button type="button" class="reviews-toggle">
+          <span>💬 مشاهده نظرات (${s.reviews.length})</span>
+          <span class="toggle-arrow">▼</span>
+        </button>
+        <div class="reviews-panel">${reviews}</div>
+      </div>
+    </div>`;
+}
+
+function renderStylists(list) {
+  document.getElementById('stylistsGrid').innerHTML = list.map(makeStylistCard).join('');
+  document.querySelectorAll('.reviews-toggle').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.classList.toggle('open');
+      this.nextElementSibling.classList.toggle('open');
+    });
+  });
+}
+
+/* ── FILTER: SERVICES ── */
+document.getElementById('serviceFilters').addEventListener('click', function(e) {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  this.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const f = btn.dataset.filter;
+  renderServices(f === 'همه' ? services : services.filter(s => s.cat === f));
+});
+
+/* ── FILTER: STYLISTS ── */
+document.getElementById('stylistFilters').addEventListener('click', function(e) {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  this.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const f = btn.dataset.filter;
+  renderStylists(f === 'همه' ? stylists : stylists.filter(s => s.specialty === f));
+});
+
+/* ── PAGE TAB SWITCHER ── */
+document.querySelectorAll('.page-tab-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.page-tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById(this.dataset.target).classList.add('active');
+  });
+});
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded', function() {
+  renderServices(services);
+  renderStylists(stylists);
+});
+</script>
+
+{% endblock %}

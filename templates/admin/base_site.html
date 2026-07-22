@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'admin/css/custom_admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+  <a href="{% url 'admin:index' %}">Panel Modiriat Salon</a>
+</h1>
+{% endblock %}
+
+{% block footer %}
+{{ block.super }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.body.setAttribute('dir', 'rtl');
+  var captions = document.querySelectorAll('.module caption, .module > table > caption');
+  captions.forEach(function(cap) {
+    cap.style.cursor = 'pointer';
+    var module = cap.closest('.module');
+    cap.addEventListener('click', function() {
+      var tbody = module.querySelector('tbody');
+      if (tbody) {
+        tbody.style.display = tbody.style.display === 'none' ? '' : 'none';
+        cap.classList.toggle('collapsed');
+      }
+    });
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,591 @@
+{% extends 'base.html' %}
+{% block title %}رزرو نوبت{% endblock %}
+
+{% block extra_css %}
+<style>
+.step-card{background:#fff;border-radius:16px;box-shadow:0 2px 16px rgba(194,123,160,.08);padding:1.25rem;height:100%;}
+.step-title{font-size:1rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:8px;color:#2d1a25;}
+.step-badge{background:var(--primary,#c27ba0);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;}
+.cat-btn{width:100%;text-align:right;background:var(--secondary,#f9d5e5);border:1.5px solid #e8c4d8;border-radius:10px;padding:.55rem .9rem;font-size:.92rem;color:#2d1a25;font-weight:600;cursor:pointer;transition:background .2s;display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.cat-btn.active,.cat-btn:hover{background:var(--primary,#c27ba0);color:#fff;border-color:var(--primary,#c27ba0);}
+.cat-services{display:none;padding:4px 0 6px 0;}
+.cat-services.open{display:block;}
+.service-item{padding:.4rem .9rem;border-radius:8px;cursor:pointer;font-size:.88rem;color:#5a3048;transition:background .15s;display:flex;justify-content:space-between;align-items:center;}
+.service-item:hover{background:#f3e0eb;}
+.service-item.selected{background:var(--secondary,#f9d5e5);font-weight:700;color:var(--primary,#c27ba0);}
+.specialty-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
+.spec-tab{padding:4px 14px;border-radius:20px;border:1.5px solid var(--primary,#c27ba0);background:#fff;color:var(--primary,#c27ba0);font-size:.82rem;cursor:pointer;transition:all .2s;font-weight:600;}
+.spec-tab.active{background:var(--primary,#c27ba0);color:#fff;}
+.stylist-card{border:1.5px solid #e8c4d8;border-radius:12px;padding:.6rem;cursor:pointer;transition:all .2s;margin-bottom:6px;}
+.stylist-card:hover{border-color:var(--primary,#c27ba0);background:var(--secondary,#f9d5e5);}
+.stylist-card.selected{border-color:var(--primary,#c27ba0);background:var(--secondary,#f9d5e5);box-shadow:0 0 0 2px var(--primary,#c27ba0);}
+#datePickerInput{border:1.5px solid #e8c4d8;border-radius:10px;padding:.5rem .9rem;width:100%;font-size:.92rem;cursor:pointer;background:#fff;}
+.slot-btn{border:1.5px solid var(--primary,#c27ba0);background:#fff;color:var(--primary,#c27ba0);border-radius:8px;padding:4px 12px;font-size:.82rem;cursor:pointer;transition:all .2s;font-weight:600;}
+.slot-btn:hover,.slot-btn.active{background:var(--primary,#c27ba0);color:#fff;}
+.slots-busy{background:#fff3f7;border:1px solid #f5c2d4;border-radius:10px;padding:10px 12px;font-size:.83rem;color:#c27ba0;margin-top:6px;}
+.summary-box{background:linear-gradient(135deg,#fdf2f7 0%,#f9d5e5 100%);border-radius:12px;padding:14px;margin-bottom:14px;font-size:.85rem;}
+.sum-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #e8c4d8;}
+.sum-row:last-child{border-bottom:none;font-weight:700;color:var(--primary,#c27ba0);}
+.star-rating{color:#f5a623;font-size:.8rem;}
+.badge-spec{background:#f9d5e5;color:#a0537e;border-radius:20px;padding:1px 8px;font-size:.72rem;font-weight:600;}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row mb-3">
+    <div class="col-12">
+      <h2 class="fw-bold mb-0">
+        <i class="fas fa-calendar-plus me-2" style="color:var(--primary);"></i>رزرو نوبت آنلاین
+      </h2>
+    </div>
+  </div>
+
+  <div class="row g-3">
+
+    <!-- ═══ مرحله ۱: انتخاب خدمات ═══ -->
+    <div class="col-md-3">
+      <div class="step-card">
+        <div class="step-title"><span class="step-badge">۱</span>انتخاب خدمات</div>
+
+        <!-- ── ناخن ── -->
+        <button class="cat-btn" data-cat="nail" type="button"><span>💅 ناخن</span><span>▼</span></button>
+        <div class="cat-services" id="nail-services">
+          <div class="service-item" data-id="nail1" data-name="کاشت ناخن" data-price="250000" data-duration="90">
+            <span>کاشت ناخن</span><small class="text-muted">۲۵۰٬۰۰۰ ت</small>
+          </div>
+          <div class="service-item" data-id="nail2" data-name="مانیکور" data-price="120000" data-duration="45">
+            <span>مانیکور</span><small class="text-muted">۱۲۰٬۰۰۰ ت</small>
+          </div>
+          <div class="service-item" data-id="nail3" data-name="پدیکور" data-price="150000" data-duration="60">
+            <span>پدیکور</span><small class="text-muted">۱۵۰٬۰۰۰ ت</small>
+          </div>
+          <div class="service-item" data-id="nail4" data-name="لمینت ناخن" data-price="200000" data-duration="75">
+            <span>لمینت ناخن</span><small class="text-muted">۲۰۰٬۰۰۰ ت</small>
+          </div>
+          <div class="service-item" data-id="nail5" data-name="کف‌سابی" data-price="180000" data-duration="60">
+            <span>کف‌سابی</span><small class="text-muted">۱۸۰٬۰۰۰ ت</small>
+          </div>
+          <div class="service-item" data-id="nail6" data-name="ژل ناخن" data-price="220000" data-duration="80">
+            <span>ژل ناخن</span><small class="text-muted">۲۲۰٬۰۰۰ ت</small>
+          </div>
+        </div>
+
+        <!-- ── مژه ── -->
+        <button class="cat-btn" data-cat="lash" type="button"><span>👁 مژه</span><span>▼</span></button>
+        <div class="cat-services" id="lash-services">
+          <div class="service-item" data-id="lash1" data-name="لیفت مژه" data-price="300000" data-duration="60">
+            <span>لیفت مژه</span><small class="text-muted">۳۰۰٬۰۰۰ ت</small>
+          </div>
+          <div class="service-item" data-id="lash2" data-name="لمینت مژه" data-price="350000" data-duration="75">
+            <span>لمینت مژه</span><small class="text-muted">۳۵۰٬۰۰۰ ت</small>
+          </div>
+          <div class="service-item" data-id="lash3" data-name="اکستنشن مژه" data-price="420000" data-duration="90">
+            <span>اکستنشن مژه</span><small class="text-muted">۴۲۰٬۰۰۰ ت</small>
+          </div>
+          <div class="service-item" data-id="lash4" data-name="رنگ مژه" data-price="180000" data-duration="45">
+            <span>رنگ مژه</span><small class="text-muted">۱۸۰٬۰۰۰ ت</small>
+          </div>
+        </div>
+
+        <!-- ── ابرو ── -->
+        <button class="cat-btn" data-cat="brow" type="button"><span>🌿 ابرو</span><span>▼</span></button>
+        <div class="cat-services" id="brow-services">
+          <div class="service-item" data-id="brow1" data-name="لیفت ابرو" data-price="280000" data-duration="60">
+            <span>لیفت ابرو</span><small class="text-muted">۲۸۰٬۰۰۰ ت</small>
+          </div>
+          <div class="service-item" data-id="brow2" data-name="لمینت ابرو" data-price="320000" data-duration="70">
+            <span>لمینت ابرو</span><small class="text-muted">۳۲۰٬۰۰۰ ت</small>
+          </div>
+          <div class="service-item" data-id="brow3" data-name="هاشور ابرو" data-price="1500000" data-duration="120">
+            <span>هاشور ابرو</span><small class="text-muted">۱٬۵۰۰٬۰۰۰ ت</small>
+          </div>
+          <div class="service-item" data-id="brow4" data-name="بندانداختن ابرو" data-price="80000" data-duration="20">
+            <span>بندانداختن</span><small class="text-muted">۸۰٬۰۰۰ ت</small>
+          </div>
+        </div>
+
+        <!-- دسته‌بندی‌های دیتابیس -->
+        {% for cat in categories %}
+        <button class="cat-btn" data-cat="db{{ cat.id }}" type="button">
+          <span>{% if cat.icon %}{{ cat.icon }} {% endif %}{{ cat.name }}</span><span>▼</span>
+        </button>
+        <div class="cat-services" id="db{{ cat.id }}-services" data-dbid="{{ cat.id }}"></div>
+        {% endfor %}
+
+        <!-- نمایش خدمت انتخابی -->
+        <div id="serviceInfo" class="mt-2 d-none">
+          <div class="alert alert-info p-2 mb-0" style="font-size:.82rem;">
+            <strong>✅ انتخابی:</strong> <span id="selSvcName"></span><br>
+            <strong>مدت:</strong> <span id="selSvcDur"></span> دقیقه |
+            <strong>قیمت:</strong> <span id="selSvcPrice"></span> تومان
+          </div>
+        </div>
+        <input type="hidden" id="hServiceId">
+        <input type="hidden" id="hServicePrice">
+        <input type="hidden" id="hServiceDur">
+      </div>
+    </div>
+
+    <!-- ═══ مرحله ۲: انتخاب آرایشگر ═══ -->
+    <div class="col-md-3">
+      <div class="step-card">
+        <div class="step-title"><span class="step-badge">۲</span>انتخاب آرایشگر</div>
+        <div class="specialty-tabs">
+          <button class="spec-tab active" data-spec="all" type="button">همه</button>
+          <button class="spec-tab" data-spec="nail" type="button">💅 ناخن</button>
+          <button class="spec-tab" data-spec="lash" type="button">👁 مژه</button>
+          <button class="spec-tab" data-spec="brow" type="button">🌿 ابرو</button>
+        </div>
+        <div id="stylistList">
+
+          {% for stylist in stylists %}
+          <div class="stylist-card" data-id="{{ stylist.id }}" data-spec="all">
+            <div class="d-flex align-items-center gap-2">
+              {% if stylist.user.avatar %}
+              <img src="{{ stylist.user.avatar.url }}" class="rounded-circle" width="38" height="38" style="object-fit:cover;">
+              {% else %}
+              <div class="rounded-circle d-flex align-items-center justify-content-center"
+                style="width:38px;height:38px;background:var(--secondary,#f9d5e5);flex-shrink:0;">
+                <i class="fas fa-user" style="color:var(--primary);"></i>
+              </div>
+              {% endif %}
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">{{ stylist.user.get_full_name }}</div>
+                <div class="star-rating">
+                  {% for i in "12345" %}{% if forloop.counter <= stylist.rating %}★{% else %}☆{% endif %}{% endfor %}
+                  <span class="text-muted">({{ stylist.total_reviews }})</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {% empty %}
+          <!-- آرایشگرهای نمونه — ناخن -->
+          <div class="stylist-card" data-id="1" data-spec="nail">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#f9d5e5;color:#c27ba0;flex-shrink:0;font-size:.85rem;">زا</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">زهرا احمدی</div>
+                <div class="star-rating">★★★★★ <span class="text-muted">(۴۵)</span></div>
+                <span class="badge-spec">💅 ناخن</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="2" data-spec="nail">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#f9d5e5;color:#c27ba0;flex-shrink:0;font-size:.85rem;">سر</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">سارا رضایی</div>
+                <div class="star-rating">★★★★☆ <span class="text-muted">(۳۲)</span></div>
+                <span class="badge-spec">💅 ناخن</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="3" data-spec="nail">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#f9d5e5;color:#c27ba0;flex-shrink:0;font-size:.85rem;">مک</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">مریم کریمی</div>
+                <div class="star-rating">★★★★★ <span class="text-muted">(۶۱)</span></div>
+                <span class="badge-spec">💅 ناخن</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="4" data-spec="nail">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#f9d5e5;color:#c27ba0;flex-shrink:0;font-size:.85rem;">فم</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">فاطمه محمدی</div>
+                <div class="star-rating">★★★★☆ <span class="text-muted">(۲۸)</span></div>
+                <span class="badge-spec">💅 ناخن</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="5" data-spec="nail">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#f9d5e5;color:#c27ba0;flex-shrink:0;font-size:.85rem;">نح</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">نگار حسینی</div>
+                <div class="star-rating">★★★★★ <span class="text-muted">(۳۷)</span></div>
+                <span class="badge-spec">💅 ناخن</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="6" data-spec="nail">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#f9d5e5;color:#c27ba0;flex-shrink:0;font-size:.85rem;">پص</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">پریسا صادقی</div>
+                <div class="star-rating">★★★★☆ <span class="text-muted">(۱۹)</span></div>
+                <span class="badge-spec">💅 ناخن</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- آرایشگرهای نمونه — مژه -->
+          <div class="stylist-card" data-id="7" data-spec="lash">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#e8f4fd;color:#1a6b9a;flex-shrink:0;font-size:.85rem;">لم</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">لیلا موسوی</div>
+                <div class="star-rating">★★★★★ <span class="text-muted">(۵۲)</span></div>
+                <span class="badge-spec">👁 مژه</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="8" data-spec="lash">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#e8f4fd;color:#1a6b9a;flex-shrink:0;font-size:.85rem;">ره</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">ریحانه هاشمی</div>
+                <div class="star-rating">★★★★★ <span class="text-muted">(۴۳)</span></div>
+                <span class="badge-spec">👁 مژه</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="9" data-spec="lash">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#e8f4fd;color:#1a6b9a;flex-shrink:0;font-size:.85rem;">شع</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">شیرین علوی</div>
+                <div class="star-rating">★★★★☆ <span class="text-muted">(۲۹)</span></div>
+                <span class="badge-spec">👁 مژه</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="10" data-spec="lash">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#e8f4fd;color:#1a6b9a;flex-shrink:0;font-size:.85rem;">آج</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">آتنا جعفری</div>
+                <div class="star-rating">★★★★★ <span class="text-muted">(۶۷)</span></div>
+                <span class="badge-spec">👁 مژه</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="11" data-spec="lash">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#e8f4fd;color:#1a6b9a;flex-shrink:0;font-size:.85rem;">دن</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">دلارام نجفی</div>
+                <div class="star-rating">★★★★☆ <span class="text-muted">(۲۱)</span></div>
+                <span class="badge-spec">👁 مژه</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="12" data-spec="lash">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#e8f4fd;color:#1a6b9a;flex-shrink:0;font-size:.85rem;">یر</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">یاسمن رستمی</div>
+                <div class="star-rating">★★★★★ <span class="text-muted">(۳۸)</span></div>
+                <span class="badge-spec">👁 مژه</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="13" data-spec="lash">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#e8f4fd;color:#1a6b9a;flex-shrink:0;font-size:.85rem;">مب</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">مهسا بهرامی</div>
+                <div class="star-rating">★★★★☆ <span class="text-muted">(۱۶)</span></div>
+                <span class="badge-spec">👁 مژه</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="14" data-spec="lash">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#e8f4fd;color:#1a6b9a;flex-shrink:0;font-size:.85rem;">نف</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">نیلوفر فراهانی</div>
+                <div class="star-rating">★★★★★ <span class="text-muted">(۴۴)</span></div>
+                <span class="badge-spec">👁 مژه</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="15" data-spec="lash">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#e8f4fd;color:#1a6b9a;flex-shrink:0;font-size:.85rem;">سک</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">سحر کمالی</div>
+                <div class="star-rating">★★★★☆ <span class="text-muted">(۳۳)</span></div>
+                <span class="badge-spec">👁 مژه</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="16" data-spec="lash">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#e8f4fd;color:#1a6b9a;flex-shrink:0;font-size:.85rem;">هط</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">هانیه طاهری</div>
+                <div class="star-rating">★★★★★ <span class="text-muted">(۵۵)</span></div>
+                <span class="badge-spec">👁 مژه</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- آرایشگرهای نمونه — ابرو -->
+          <div class="stylist-card" data-id="17" data-spec="brow">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#f0faf4;color:#2d7a50;flex-shrink:0;font-size:.85rem;">گز</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">گلناز زارعی</div>
+                <div class="star-rating">★★★★★ <span class="text-muted">(۴۰)</span></div>
+                <span class="badge-spec">🌿 ابرو</span>
+              </div>
+            </div>
+          </div>
+          <div class="stylist-card" data-id="18" data-spec="brow">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                style="width:38px;height:38px;background:#f0faf4;color:#2d7a50;flex-shrink:0;font-size:.85rem;">تش</div>
+              <div>
+                <div class="fw-semibold" style="font-size:.9rem;">ترانه شریفی</div>
+                <div class="star-rating">★★★★☆ <span class="text-muted">(۲۵)</span></div>
+                <span class="badge-spec">🌿 ابرو</span>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ مرحله ۳: تاریخ و ساعت ═══ -->
+    <div class="col-md-3">
+      <div class="step-card">
+        <div class="step-title"><span class="step-badge">۳</span>انتخاب تاریخ و ساعت</div>
+        <label class="form-label" style="font-size:.88rem;">تاریخ (شمسی)</label>
+        <input type="text" id="datePickerInput" placeholder="کلیک کنید - تقویم فارسی" readonly>
+        <input type="hidden" id="hDate">
+        <div class="mt-3">
+          <label class="form-label" style="font-size:.88rem;">زمان‌های خالی</label>
+          <div id="slotsContainer">
+            <p class="text-muted" style="font-size:.82rem;">ابتدا خدمات، آرایشگر و تاریخ را انتخاب کنید</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ مرحله ۴: تأیید ═══ -->
+    <div class="col-md-3">
+      <div class="step-card">
+        <div class="step-title"><span class="step-badge">۴</span>تأیید رزرو</div>
+        <form method="post" action="{% url 'appointments:confirm' %}" id="bookingForm">
+          {% csrf_token %}
+          <input type="hidden" name="stylist_id" id="fStylist">
+          <input type="hidden" name="service_id" id="fService">
+          <input type="hidden" name="date"        id="fDate">
+          <input type="hidden" name="time"        id="fTime">
+
+          <div id="summaryBox" class="d-none">
+            <div class="summary-box">
+              <div class="sum-row"><span>خدمت</span><span id="sumSvc">-</span></div>
+              <div class="sum-row"><span>آرایشگر</span><span id="sumStylist">-</span></div>
+              <div class="sum-row"><span>تاریخ</span><span id="sumDate">-</span></div>
+              <div class="sum-row"><span>ساعت</span><span id="sumTime">-</span></div>
+              <div class="sum-row"><span>قیمت</span><span id="sumPrice">-</span> تومان</div>
+            </div>
+            <label class="form-label" style="font-size:.82rem;">کد تخفیف (اختیاری)</label>
+            <input type="text" name="discount_code" class="form-control form-control-sm mb-2" placeholder="کد تخفیف">
+            <label class="form-label" style="font-size:.82rem;">یادداشت</label>
+            <textarea name="notes" class="form-control form-control-sm mb-3" rows="2" placeholder="توضیحات اضافی..."></textarea>
+            <button type="submit" class="btn w-100 fw-bold"
+              style="background:var(--primary,#c27ba0);color:#fff;border-radius:10px;">
+              <i class="fas fa-check me-2"></i>تأیید و پرداخت
+            </button>
+          </div>
+
+          <div id="noSummary" class="text-muted" style="font-size:.82rem;">
+            <i class="fas fa-info-circle me-1"></i>پس از انتخاب تمام مراحل، خلاصه رزرو اینجا نمایش داده می‌شود.
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/persian-date@1.1.0/dist/persian-date.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
+<script>
+var st = {svcId:'',svcName:'',svcPrice:'',svcDur:'',styId:'',styName:'',date:'',time:'',shamsi:''};
+
+// ─── Step 1: باز/بستن دسته‌بندی ──────────────────────────────
+document.querySelectorAll('.cat-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var cat   = this.dataset.cat;
+    var panel = document.getElementById(cat + '-services');
+    var isOpen = panel.classList.contains('open');
+    document.querySelectorAll('.cat-services').forEach(function(p){ p.classList.remove('open'); });
+    document.querySelectorAll('.cat-btn').forEach(function(b){ b.classList.remove('active'); });
+    if(!isOpen){
+      panel.classList.add('open');
+      this.classList.add('active');
+      // لود دیتابیسی
+      if(panel.dataset.dbid && !panel.dataset.loaded){
+        panel.innerHTML = '<p class="text-muted small text-center py-1"><i class="fas fa-spinner fa-spin"></i></p>';
+        fetch('/appointments/api/services/' + panel.dataset.dbid + '/')
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            panel.dataset.loaded = '1';
+            if(!d.services || !d.services.length){
+              panel.innerHTML = '<p class="text-muted small text-center py-1">خدمتی یافت نشد.</p>';
+              return;
+            }
+            panel.innerHTML = d.services.map(function(s){
+              return '<div class="service-item" data-id="'+s.id+'" data-name="'+s.name
+                     +'" data-price="'+s.price+'" data-duration="'+s.duration
+                     +'"><span>'+s.name+'</span><small class="text-muted">'
+                     +Number(s.price).toLocaleString('fa')+' ت</small></div>';
+            }).join('');
+            attachSvc(panel.querySelectorAll('.service-item'));
+          })
+          .catch(function(){
+            panel.innerHTML = '<p class="text-danger small text-center py-1">خطا در بارگذاری.</p>';
+          });
+      }
+    }
+  });
+});
+
+// اتصال رویداد به service-item های هاردکد
+function attachSvc(items){
+  items.forEach(function(item){
+    item.addEventListener('click', function(){
+      document.querySelectorAll('.service-item').forEach(function(i){ i.classList.remove('selected'); });
+      this.classList.add('selected');
+      st.svcId    = this.dataset.id;
+      st.svcName  = this.dataset.name;
+      st.svcPrice = this.dataset.price;
+      st.svcDur   = this.dataset.duration;
+      document.getElementById('hServiceId').value    = st.svcId;
+      document.getElementById('hServicePrice').value = st.svcPrice;
+      document.getElementById('hServiceDur').value   = st.svcDur;
+      document.getElementById('selSvcName').textContent  = st.svcName;
+      document.getElementById('selSvcDur').textContent   = st.svcDur;
+      document.getElementById('selSvcPrice').textContent = Number(st.svcPrice).toLocaleString('fa');
+      document.getElementById('serviceInfo').classList.remove('d-none');
+      tryLoad();
+    });
+  });
+}
+attachSvc(document.querySelectorAll('.service-item'));
+
+// ─── Step 2: فیلتر تب‌ها ─────────────────────────────────────
+document.querySelectorAll('.spec-tab').forEach(function(tab){
+  tab.addEventListener('click', function(){
+    document.querySelectorAll('.spec-tab').forEach(function(t){ t.classList.remove('active'); });
+    this.classList.add('active');
+    var spec = this.dataset.spec;
+    document.querySelectorAll('.stylist-card').forEach(function(card){
+      card.style.display = (spec === 'all' || card.dataset.spec === spec) ? 'block' : 'none';
+    });
+  });
+});
+
+document.querySelectorAll('.stylist-card').forEach(function(card){
+  card.addEventListener('click', function(){
+    document.querySelectorAll('.stylist-card').forEach(function(c){ c.classList.remove('selected'); });
+    this.classList.add('selected');
+    st.styId   = this.dataset.id;
+    st.styName = this.querySelector('.fw-semibold').textContent.trim();
+    tryLoad();
+  });
+});
+
+// ─── Step 3: تقویم شمسی ──────────────────────────────────────
+$(function(){
+  $('#datePickerInput').persianDatepicker({
+    format: 'LLLL',
+    autoClose: true,
+    initialValue: false,
+    minDate: new persianDate(),
+    onSelect: function(unix){
+      var pd = new persianDate(unix);
+      st.shamsi = pd.format('YYYY/MM/DD');
+      // تبدیل صحیح به میلادی
+      var g     = pd.toCalendar('gregorian');
+      var year  = String(g.year());
+      var month = String(g.month()).padStart(2,'0');
+      var day   = String(g.date()).padStart(2,'0');
+      st.date   = year + '-' + month + '-' + day;
+      document.getElementById('hDate').value = st.date;
+      tryLoad();
+    }
+  });
+});
+
+// ─── بارگذاری اسلات‌ها ────────────────────────────────────────
+function tryLoad(){
+  if(!st.styId || !st.svcId || !st.date) return;
+  var c = document.getElementById('slotsContainer');
+  c.innerHTML = '<p class="text-muted" style="font-size:.82rem;"><i class="fas fa-spinner fa-spin me-1"></i>در حال بارگذاری...</p>';
+  st.time = '';
+  fetch('/appointments/api/slots/?stylist_id=' + st.styId
+        + '&service_id=' + st.svcId
+        + '&date=' + st.date)
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(!data.slots || !data.slots.length){
+        c.innerHTML = '<div class="slots-busy"><i class="fas fa-times-circle me-1"></i>در این تاریخ اسلات خالی وجود ندارد.</div>';
+        return;
+      }
+      c.innerHTML = '<div class="d-flex flex-wrap gap-2">'
+        + data.slots.map(function(s){
+            return '<button type="button" class="slot-btn" data-time="'+s.start+'">'+s.start+'</button>';
+          }).join('') + '</div>';
+      document.querySelectorAll('.slot-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          document.querySelectorAll('.slot-btn').forEach(function(b){ b.classList.remove('active'); });
+          this.classList.add('active');
+          st.time = this.dataset.time;
+          updateSum();
+        });
+      });
+    })
+    .catch(function(){
+      c.innerHTML = '<p class="text-danger small">خطا در دریافت زمان‌ها.</p>';
+    });
+}
+
+// ─── آپدیت خلاصه ─────────────────────────────────────────────
+function updateSum(){
+  if(st.svcId && st.styId && st.date && st.time){
+    document.getElementById('sumSvc').textContent     = st.svcName;
+    document.getElementById('sumStylist').textContent = st.styName;
+    document.getElementById('sumDate').textContent    = st.shamsi || st.date;
+    document.getElementById('sumTime').textContent    = st.time;
+    document.getElementById('sumPrice').textContent   = Number(st.svcPrice).toLocaleString('fa');
+    document.getElementById('fStylist').value = st.styId;
+    document.getElementById('fService').value = st.svcId;
+    document.getElementById('fDate').value    = st.date;
+    document.getElementById('fTime').value    = st.time;
+    document.getElementById('summaryBox').classList.remove('d-none');
+    document.getElementById('noSummary').classList.add('d-none');
+  }
+}
+</script>
+{% endblock %}
