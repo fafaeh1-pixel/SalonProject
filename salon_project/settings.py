@@ -4,7 +4,7 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-salon-booking-secret-key-change-in-production-2024'
 DEBUG = False
-AALLOWED_HOSTS = [
+ALLOWED_HOSTS = [
     "salonproject-bu15.onrender.com",
     "localhost",
     "127.0.0.1",
